@@ -1,0 +1,636 @@
+/* ============================================================
+   NETWORK INTERCEPTION // KALI CYBER SIMULATOR
+   CSS Stylesheet - Complete Cyberpunk / Matrix Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Orbitron:wght@600;800;900&family=VT323&display=swap');
+
+:root {
+    --bg-black: #020408;
+    --matrix-green: #00ff66;
+    --matrix-dim: rgba(0, 255, 102, 0.25);
+    --matrix-glow: 0 0 10px #00ff66, 0 0 20px rgba(0, 255, 102, 0.4);
+    --kali-blue: #00e5ff;
+    --alert-red: #ff1a1a;
+    --red-glow: 0 0 15px #ff1a1a, 0 0 30px rgba(255, 26, 26, 0.6);
+    --warning-orange: #ffb703;
+    --terminal-bg: rgba(8, 12, 16, 0.92);
+    --terminal-border: rgba(0, 255, 102, 0.3);
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+    --font-gothic: 'VT323', monospace;
+    --font-title: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-black);
+    font-family: var(--font-mono);
+    color: #e2e8f0;
+    user-select: none;
+}
+
+/* Canvas Background for Matrix Rain */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+/* CRT Scanline Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%);
+    background-size: 100% 4px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Main Screen Wrapper */
+#app-container {
+    position: relative;
+    z-index: 10;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 20px 15px 20px;
+    overflow: hidden;
+}
+
+/* ============================================================
+   TOP BANNER
+   ============================================================ */
+.top-banner {
+    text-align: center;
+    font-family: var(--font-gothic);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--matrix-green);
+    text-shadow: var(--matrix-glow);
+    padding: 4px 0 8px 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner-glitch {
+    display: inline-block;
+    animation: banner-flicker 4s infinite;
+}
+
+@keyframes banner-flicker {
+    0%, 94%, 100% { opacity: 1; }
+    95% { opacity: 0.7; }
+    96% { opacity: 1; }
+    98% { opacity: 0.85; }
+}
+
+/* ============================================================
+   PROGRESS & PROTOCOL STATUS (HTTP / HTTPS)
+   ============================================================ */
+.status-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.progress-text {
+    font-family: var(--font-gothic);
+    font-size: 32px;
+    color: var(--matrix-green);
+    text-shadow: var(--matrix-glow);
+    margin-bottom: 2px;
+}
+
+.protocol-progress-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--matrix-green);
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
+    padding: 3px 6px;
+    border-radius: 4px;
+    width: 320px;
+    height: 38px;
+    position: relative;
+}
+
+.protocol-badge {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--matrix-green);
+    letter-spacing: 1px;
+    min-width: 60px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.protocol-badge.https {
+    color: var(--matrix-green);
+    text-shadow: 0 0 8px var(--matrix-green);
+}
+
+.protocol-badge.http {
+    color: var(--warning-orange);
+    text-shadow: 0 0 10px var(--warning-orange);
+    animation: pulse-warn 0.8s infinite alternate;
+}
+
+@keyframes pulse-warn {
+    from { opacity: 0.7; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+.progress-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(0, 50, 20, 0.6);
+    border: 1px solid var(--matrix-green);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 67%;
+    background: var(--matrix-green);
+    box-shadow: 0 0 12px var(--matrix-green);
+    transition: width 0.4s linear, background-color 0.4s;
+}
+
+.progress-fill.http-phase {
+    background: var(--warning-orange);
+    box-shadow: 0 0 14px var(--warning-orange);
+}
+
+/* ============================================================
+   COMMUNICATION ZONE (USERS, ARCH & HACKER)
+   ============================================================ */
+.network-arena {
+    flex: 1;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SVG layer for arch, moving packets, and lightning */
+#network-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* User Left (RSSI) */
+.user-node {
+    position: absolute;
+    top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.user-node.left {
+    left: 12%;
+}
+
+.user-node.right {
+    right: 12%;
+}
+
+.user-avatar {
+    width: 78px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+    transition: transform 0.2s;
+}
+
+.user-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #475569;
+    color: #cbd5e1;
+}
+
+.user-tag.ip {
+    color: var(--matrix-green);
+    border-color: rgba(0, 255, 102, 0.3);
+}
+
+/* Center Hacker Node */
+.hacker-node {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 12;
+}
+
+.hacker-avatar {
+    width: 105px;
+    height: auto;
+    filter: drop-shadow(0 0 16px rgba(255, 26, 26, 0.7));
+    transition: transform 0.1s;
+}
+
+.hacker-avatar.active-typing {
+    animation: hacker-jitter 0.08s infinite alternate;
+}
+
+@keyframes hacker-jitter {
+    0% { transform: translateY(0) scale(1.02); filter: drop-shadow(0 0 25px rgba(255, 26, 26, 1)); }
+    100% { transform: translateY(-1px) scale(1.04); filter: drop-shadow(0 0 35px #ff0055); }
+}
+
+/* Left Narrative Text Box */
+.narrative-box {
+    position: absolute;
+    left: 4%;
+    bottom: 25px;
+    max-width: 280px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #eab308;
+    background: rgba(0, 0, 0, 0.85);
+    border-left: 3px solid #eab308;
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    z-index: 11;
+}
+
+.narrative-box .hint {
+    margin-top: 6px;
+    color: #f59e0b;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Right Intercepted Credentials Form */
+.credentials-box {
+    position: absolute;
+    right: 4%;
+    bottom: 15px;
+    width: 220px;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid var(--matrix-dim);
+    padding: 12px 14px 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    z-index: 11;
+}
+
+.cred-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cred-label {
+    font-family: var(--font-gothic);
+    font-size: 18px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.cred-input-field {
+    background: #022010;
+    border: 1.5px solid var(--matrix-green);
+    border-radius: 12px;
+    height: 30px;
+    padding: 0 10px;
+    color: var(--matrix-green);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    outline: none;
+    box-shadow: inset 0 0 8px rgba(0, 255, 102, 0.25);
+    transition: all 0.3s;
+}
+
+.cred-input-field::placeholder {
+    color: rgba(0, 255, 102, 0.4);
+    font-size: 11px;
+}
+
+.cred-input-field:focus {
+    border-color: #00ffaa;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.6), inset 0 0 8px rgba(0, 255, 102, 0.4);
+}
+
+.cred-input-field.filled {
+    background: #003a1a;
+    border-color: #00ffaa;
+    box-shadow: 0 0 12px var(--matrix-green);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.btn-connexion {
+    margin-top: 4px;
+    height: 30px;
+    background: linear-gradient(90deg, #00ff66, #00cc55);
+    color: #020408;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+    transition: all 0.2s;
+}
+
+.btn-connexion:hover {
+    background: linear-gradient(90deg, #00ffaa, #00ff66);
+    box-shadow: 0 0 18px rgba(0, 255, 102, 0.8);
+    transform: translateY(-1px);
+}
+
+.btn-connexion:active {
+    transform: translateY(1px);
+}
+
+.login-feedback {
+    font-size: 11px;
+    min-height: 14px;
+    line-height: 1.25;
+    text-align: center;
+    font-family: var(--font-mono);
+}
+
+.login-feedback.error {
+    color: var(--alert-red);
+    text-shadow: 0 0 6px rgba(255, 26, 26, 0.8);
+    font-weight: 600;
+}
+
+.login-feedback.success {
+    color: var(--matrix-green);
+    text-shadow: 0 0 8px var(--matrix-green);
+    font-weight: 700;
+}
+
+.shake {
+    animation: shake-anim 0.35s ease-in-out;
+}
+
+@keyframes shake-anim {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+}
+
+/* ============================================================
+   KALI LINUX TERMINAL (BOTTOM)
+   ============================================================ */
+.terminal-wrapper {
+    height: 220px;
+    background: var(--terminal-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 2px solid #334155;
+    border-radius: 6px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+}
+
+.terminal-header {
+    height: 26px;
+    background: #141b24;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.terminal-screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+
+.terminal-screen::-webkit-scrollbar {
+    width: 6px;
+}
+.terminal-screen::-webkit-scrollbar-thumb {
+    background: #2a3441;
+    border-radius: 3px;
+}
+
+.term-line {
+    word-break: break-all;
+    white-space: pre-wrap;
+    margin-bottom: 3px;
+}
+
+.term-line.cmd-echo {
+    color: #f1f5f9;
+}
+.term-line.success {
+    color: var(--matrix-green);
+}
+.term-line.warning {
+    color: var(--warning-orange);
+}
+.term-line.error {
+    color: var(--alert-red);
+}
+.term-line.info {
+    color: var(--kali-blue);
+}
+.term-line.dim {
+    color: #64748b;
+}
+
+/* Kali Linux Prompt styling */
+.kali-prompt-line1 {
+    color: #38bdf8;
+    font-weight: 600;
+}
+.kali-prompt-line2 {
+    color: #38bdf8;
+    font-weight: 600;
+}
+.kali-user {
+    color: #ef4444;
+}
+.kali-host {
+    color: #38bdf8;
+}
+
+/* Active command input row */
+.terminal-input-row {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+}
+
+.prompt-top {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.prompt-bottom {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.prompt-bottom span {
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+#term-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #ffffff;
+    caret-color: #00ff66;
+}
+
+/* ============================================================
+   VICTORY MODAL POPUP
+   ============================================================ */
+#victory-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.victory-card {
+    background: #080f14;
+    border: 2px solid var(--matrix-green);
+    box-shadow: 0 0 40px rgba(0, 255, 102, 0.6);
+    border-radius: 10px;
+    padding: 30px 40px;
+    text-align: center;
+    max-width: 500px;
+    animation: pop-modal 0.4s ease-out;
+}
+
+@keyframes pop-modal {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.victory-title {
+    font-family: var(--font-title);
+    font-size: 24px;
+    color: var(--matrix-green);
+    margin-bottom: 12px;
+    text-shadow: var(--matrix-glow);
+}
+
+.victory-body {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.victory-creds {
+    background: #021a0c;
+    border: 1px dashed var(--matrix-green);
+    border-radius: 6px;
+    padding: 10px;
+    margin: 15px 0;
+    font-family: var(--font-mono);
+    color: #00ffaa;
+}
+
+.btn-continue {
+    background: var(--matrix-green);
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--matrix-green);
+    transition: transform 0.2s;
+}
+
+.btn-continue:hover {
+    transform: scale(1.05);
+}

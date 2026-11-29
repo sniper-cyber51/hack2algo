@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER EXPLOIT // Interception Réseau HTTP/HTTPS</title>
+    <link rel="stylesheet" href="Network.css">
+</head>
+<body>
+
+    <!-- CRT Scanlines overlay -->
+    <div class="crt-overlay"></div>
+
+    <!-- Matrix Rain Background Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Main Application Container -->
+    <div id="app-container">
+
+        <!-- Top Banner: //////////////////felicitation88 niveau 3 Débloqué////////////////// -->
+        <header class="top-banner">
+            <span class="banner-glitch">//////////////////felicitation88 niveau 3 Débloqué//////////////////</span>
+        </header>
+
+        <!-- Progress and Protocol Status Bar -->
+        <section class="status-section">
+            <div class="progress-text" id="progress-pct">67%</div>
+            <div class="protocol-progress-bar-container">
+                <span class="protocol-badge https" id="proto-badge">https</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar" style="width: 67%;"></div>
+                </div>
+            </div>
+            <!-- Quick phase notification -->
+            <div id="phase-notif" style="font-size: 11px; color: #64748b; margin-top: 4px; font-family: var(--font-mono);">
+                Flux sécurisé actif (TLS 1.3)
+            </div>
+        </section>
+
+        <!-- Network Arena: Left User (RSSI), Right User (Engineer), Center Red Hacker -->
+        <main class="network-arena" id="network-arena">
+            
+            <!-- SVG overlay for dynamic communication arch, green mobile dotted file transfer & red lightning -->
+            <svg id="network-svg">
+                <defs>
+                    <!-- Green Glow Filter for packets -->
+                    <filter id="green-glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                    <!-- Red Lightning Glow Filter -->
+                    <filter id="red-lightning-glow" x="-40%" y="-40%" width="180%" height="180%">
+                        <feGaussianBlur stdDeviation="4" result="blur1" />
+                        <feGaussianBlur stdDeviation="8" result="blur2" />
+                        <feMerge>
+                            <feMergeNode in="blur2" />
+                            <feMergeNode in="blur1" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Arch Communication Line: White/Green Dotted Mobile Path -->
+                <path id="comm-arch" d="" fill="none" stroke="rgba(255, 255, 255, 0.4)" stroke-width="2.5" stroke-dasharray="6, 8" />
+                <path id="comm-arch-glow" d="" fill="none" stroke="#00ff66" stroke-width="2" stroke-dasharray="8, 12" />
+
+                <!-- Moving Data Packets / Green dots traveling along the arch -->
+                <g id="packets-group"></g>
+
+                <!-- Dynamic Red Lightning Interception Group -->
+                <g id="lightning-group"></g>
+            </svg>
+
+            <!-- User 1: RSSI (Left) -->
+            <div class="user-node left" id="user-left">
+                <img src="user_rssi.png" alt="RSSI" class="user-avatar" id="avatar-rssi">
+                <span class="user-tag">POSTE-RSSI</span>
+                <span class="user-tag ip" id="rssi-ip-tag">IP: 192.168.68.1</span>
+            </div>
+
+            <!-- User 2: Ingénieure (Right) -->
+            <div class="user-node right" id="user-right">
+                <img src="user_engineer.png" alt="Ingénieur" class="user-avatar" id="avatar-eng">
+                <span class="user-tag">INGÉNIEURS</span>
+                <span class="user-tag ip" id="eng-ip-tag">IP: 192.168.1.1</span>
+            </div>
+
+            <!-- Narrative Box (Left of Hacker) -->
+            <div class="narrative-box">
+                <div>La bleu team de l'entreprise a remarqué votre connexion frauduleuse. Interceptez la communication entre le RSSI et les ingénieurs avant qu'ils ne changent les accès.</div>
+                <div class="hint">INDICE : seule la connexion http est non sécurisée.</div>
+            </div>
+
+            <!-- Red Hacker Node (Center Bottom) -->
+            <div class="hacker-node" id="hacker-node">
+                <img src="hacker.png" alt="Hacker" class="hacker-avatar" id="hacker-avatar">
+            </div>
+
+            <!-- Intercepted Credentials Form (Right of Hacker) -->
+            <form class="credentials-box" id="login-form" onsubmit="handleLoginSubmit(event)">
+                <div class="cred-row">
+                    <label class="cred-label" for="login-user">user</label>
+                    <input type="text" id="login-user" class="cred-input-field" placeholder="identifiant..." autocomplete="off">
+                </div>
+                <div class="cred-row">
+                    <label class="cred-label" for="login-pwd">pwd</label>
+                    <input type="password" id="login-pwd" class="cred-input-field" placeholder="mot de passe..." autocomplete="off">
+                </div>
+                <button type="submit" class="btn-connexion" id="btn-connexion">connexion</button>
+                <div id="login-feedback" class="login-feedback"></div>
+            </form>
+        </main>
+
+        <!-- Kali Linux Interactive Terminal (Bottom) -->
+        <footer class="terminal-wrapper">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <div class="terminal-dot dot-red"></div>
+                    <div class="terminal-dot dot-yellow"></div>
+                    <div class="terminal-dot dot-green"></div>
+                </div>
+                <div style="font-family: var(--font-mono); font-weight: bold; letter-spacing: 0.5px;">
+                    kali@offensive-node: ~ (Terminal d'attaque)
+                </div>
+                <div style="font-size: 10px; color: #00ff66;">
+                    INTERFACE: eth0 [PROMISC]
+                </div>
+            </div>
+
+            <div class="terminal-screen" id="terminal-screen">
+                <div class="term-line info">[*] Initialisation de Kali Linux v2026.3... Prêt.</div>
+                <div class="term-line warning">[*] Taper 'help' pour voir les commandes disponibles.</div>
+                <div class="term-line dim">----------------------------------------------------------------------</div>
+                
+                <!-- Command Output Area -->
+                <div id="term-output-area"></div>
+
+                <!-- Input Prompt -->
+                <div class="terminal-input-row" id="input-container">
+                    <div class="prompt-top">
+                        <span class="kali-prompt-line1">┌──(</span><span class="kali-user">utilisateur㉿kali</span><span class="kali-prompt-line1">)-[</span><span style="color: #cbd5e1;">~</span><span class="kali-prompt-line1">]</span>
+                    </div>
+                    <div class="prompt-bottom">
+                        <span class="kali-prompt-line2">└─$</span>
+                        <input type="text" id="term-input" autocomplete="off" spellcheck="false" autofocus placeholder="taper 'help' pour voir les commandes disponibles">
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Victory Modal Popup -->
+    <div id="victory-modal">
+        <div class="victory-card">
+            <div style="font-size: 40px; margin-bottom: 8px;">🔓</div>
+            <h2 class="victory-title">COMMUNICATION INTERCEPTÉE !</h2>
+            <p class="victory-body">
+                Félicitations ! Vous avez profité du basculement en <strong>HTTP non sécurisé</strong> sur le port 80 pour capturer les identifiants transmis en clair par le RSSI !
+            </p>
+            <div class="victory-creds">
+                <div><strong>USER :</strong> admin_rssi</div>
+                <div><strong>PASSWORD :</strong> SuperSecret2026</div>
+            </div>
+            <button class="btn-continue" onclick="closeVictoryModal()">ACCÉDER AU SERVEUR (ALGOFOUND.HTML)</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         JAVASCRIPT LOGIC
+         ============================================================ -->
+    <script>
+        // ------------------------------------------------------------
+        // 1. MATRIX RAIN ANIMATION (Canvas)
+        // ------------------------------------------------------------
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const mctx = matrixCanvas.getContext('2d');
+
+        function resizeMatrixCanvas() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+        }
+        resizeMatrixCanvas();
+        window.addEventListener('resize', resizeMatrixCanvas);
+
+        const matrixChars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテトナニヌネハヒフヘホ';
+        const fontSize = 14;
+        let columns = Math.floor(matrixCanvas.width / fontSize);
+        let drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            mctx.fillStyle = 'rgba(2, 4, 8, 0.08)';
+            mctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+            mctx.fillStyle = '#00ff66';
+            mctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+                mctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 40);
+
+        // ------------------------------------------------------------
+        // 2. NETWORK PROTOCOL STATE MACHINE (HTTP vs HTTPS)
+        // Constraints:
+        // HTTPS mode: only 192.168.1.1 and 192.168.68.1 available on network
+        // HTTP mode:  only 192.168.20.1 and 192.168.41.1 available on network
+        // ------------------------------------------------------------
+        const NET_CONFIG = {
+            currentMode: 'HTTPS', // 'HTTPS' or 'HTTP'
+            progressPct: 67,
+            cycleTimer: 0,
+            intercepted: false
+        };
+
+        const protoBadge = document.getElementById('proto-badge');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPctText = document.getElementById('progress-pct');
+        const phaseNotif = document.getElementById('phase-notif');
+        const rssiIpTag = document.getElementById('rssi-ip-tag');
+        const engIpTag = document.getElementById('eng-ip-tag');
+
+        function updateNetworkModeUI() {
+            if (NET_CONFIG.currentMode === 'HTTPS') {
+                protoBadge.textContent = 'https';
+                protoBadge.className = 'protocol-badge https';
+                progressBar.className = 'progress-fill';
+                phaseNotif.textContent = 'Flux sécurisé actif (TLS 1.3 // Port 443)';
+                phaseNotif.style.color = '#00ff66';
+                rssiIpTag.textContent = 'IP: 192.168.68.1';
+                engIpTag.textContent = 'IP: 192.168.1.1';
+            } else {
+                protoBadge.textContent = 'http';
+                protoBadge.className = 'protocol-badge http';
+                progressBar.className = 'progress-fill http-phase';
+                phaseNotif.textContent = '⚠️ ALERTE : Échec TLS - Basculement d\'urgence en HTTP (Port 80 en clair) !';
+                phaseNotif.style.color = '#ffb703';
+                rssiIpTag.textContent = 'IP: 192.168.41.1';
+                engIpTag.textContent = 'IP: 192.168.20.1';
+            }
+        }
+
+        // Cycle automatically: HTTPS for 14s, then HTTP for 14s, looping
+        setInterval(() => {
+            NET_CONFIG.progressPct = (NET_CONFIG.progressPct + 1) % 100;
+            progressPctText.textContent = NET_CONFIG.progressPct + '%';
+            progressBar.style.width = NET_CONFIG.progressPct + '%';
+
+            // Switch to HTTP between 40% and 75%
+            const shouldBeHttp = (NET_CONFIG.progressPct >= 40 && NET_CONFIG.progressPct <= 75);
+            const newMode = shouldBeHttp ? 'HTTP' : 'HTTPS';
+
+            if (newMode !== NET_CONFIG.currentMode) {
+                NET_CONFIG.currentMode = newMode;
+                updateNetworkModeUI();
+                playBeep(shouldBeHttp ? 440 : 880, 0.08);
+            }
+        }, 400);
+
+        updateNetworkModeUI();
+
+        // ------------------------------------------------------------
+        // 3. ARCH COMMUNICATION LINE & MOBILE GREEN DOTTED PACKETS
+        // ------------------------------------------------------------
+        const networkSvg = document.getElementById('network-svg');
+        const commArch = document.getElementById('comm-arch');
+        const commArchGlow = document.getElementById('comm-arch-glow');
+        const packetsGroup = document.getElementById('packets-group');
+        const hackerAvatar = document.getElementById('hacker-avatar');
+
+        let archStartX = 0, archStartY = 0;
+        let archEndX = 0, archEndY = 0;
+        let archMidX = 0, archMidY = 0;
+
+        function updateArchCoordinates() {
+            const arenaRect = document.getElementById('network-arena').getBoundingClientRect();
+            const leftAvatarRect = document.getElementById('avatar-rssi').getBoundingClientRect();
+            const rightAvatarRect = document.getElementById('avatar-eng').getBoundingClientRect();
+
+            archStartX = (leftAvatarRect.left + leftAvatarRect.width / 2) - arenaRect.left;
+            archStartY = (leftAvatarRect.top + leftAvatarRect.height / 2) - arenaRect.top;
+
+            archEndX = (rightAvatarRect.left + rightAvatarRect.width / 2) - arenaRect.left;
+            archEndY = (rightAvatarRect.top + rightAvatarRect.height / 2) - arenaRect.top;
+
+            archMidX = (archStartX + archEndX) / 2;
+            archMidY = Math.min(archStartY, archEndY) - 95; // Curvature height
+
+            const pathD = `M ${archStartX} ${archStartY} Q ${archMidX} ${archMidY} ${archEndX} ${archEndY}`;
+            commArch.setAttribute('d', pathD);
+            commArchGlow.setAttribute('d', pathD);
+        }
+
+        window.addEventListener('resize', updateArchCoordinates);
+        setTimeout(updateArchCoordinates, 100);
+
+        // Animate the mobile dashed stroke of the arch
+        let dashOffset = 0;
+        function animateDashedLine() {
+            dashOffset -= 0.8;
+            commArch.style.strokeDashoffset = dashOffset;
+            commArchGlow.style.strokeDashoffset = dashOffset * 1.2;
+            requestAnimationFrame(animateDashedLine);
+        }
+        requestAnimationFrame(animateDashedLine);
+
+        // Mobile Green Packets traveling on the arch
+        const packets = [
+            { progress: 0.1, speed: 0.005 },
+            { progress: 0.35, speed: 0.006 },
+            { progress: 0.6, speed: 0.0045 },
+            { progress: 0.85, speed: 0.0055 }
+        ];
+
+        function getQuadraticBezierPoint(t, p0, p1, p2) {
+            const u = 1 - t;
+            return {
+                x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
+                y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+            };
+        }
+
+        function updateMobilePackets() {
+            packetsGroup.innerHTML = '';
+            const p0 = { x: archStartX, y: archStartY };
+            const p1 = { x: archMidX, y: archMidY };
+            const p2 = { x: archEndX, y: archEndY };
+
+            packets.forEach(pkt => {
+                pkt.progress += pkt.speed;
+                if (pkt.progress > 1) pkt.progress = 0;
+
+                const pt = getQuadraticBezierPoint(pkt.progress, p0, p1, p2);
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', pt.x);
+                circle.setAttribute('cy', pt.y);
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', '#00ff66');
+                circle.setAttribute('filter', 'url(#green-glow)');
+                packetsGroup.appendChild(circle);
+
+                // Secondary aura
+                const aura = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                aura.setAttribute('cx', pt.x);
+                aura.setAttribute('cy', pt.y);
+                aura.setAttribute('r', '7');
+                aura.setAttribute('fill', 'none');
+                aura.setAttribute('stroke', 'rgba(0, 255, 102, 0.5)');
+                aura.setAttribute('stroke-width', '1.5');
+                packetsGroup.appendChild(aura);
+            });
+
+            requestAnimationFrame(updateMobilePackets);
+        }
+        requestAnimationFrame(updateMobilePackets);
+
+        // ------------------------------------------------------------
+        // 4. RED LIGHTNING INTERCEPTION (Triggered when typing/executing)
+        // ------------------------------------------------------------
+        const lightningGroup = document.getElementById('lightning-group');
+        let lightningActiveUntil = 0;
+
+        function triggerLightning(intensity = 1.0) {
+            lightningActiveUntil = Date.now() + 380;
+            hackerAvatar.classList.add('active-typing');
+            playElectricCrackle();
+        }
+
+        function generateLightningBolt(startX, startY, endX, endY, displacement = 28) {
+            const points = [{ x: startX, y: startY }];
+            
+            function subdivide(p1, p2, disp) {
+                if (disp < 5) return;
+                const midX = (p1.x + p2.x) / 2 + (Math.random() - 0.5) * disp;
+                const midY = (p1.y + p2.y) / 2 + (Math.random() - 0.5) * disp;
+                const mid = { x: midX, y: midY };
+                subdivide(p1, mid, disp * 0.6);
+                points.push(mid);
+                subdivide(mid, p2, disp * 0.6);
+            }
+
+            subdivide({ x: startX, y: startY }, { x: endX, y: endY }, displacement);
+            points.push({ x: endX, y: endY });
+
+            let pathStr = `M ${points[0].x} ${points[0].y}`;
+            for (let i = 1; i < points.length; i++) {
+                pathStr += ` L ${points[i].x} ${points[i].y}`;
+            }
+            return pathStr;
+        }
+
+        function renderLightning() {
+            const now = Date.now();
+            const arenaRect = document.getElementById('network-arena').getBoundingClientRect();
+            const hackerRect = hackerAvatar.getBoundingClientRect();
+
+            const hX = (hackerRect.left + hackerRect.width / 2) - arenaRect.left;
+            const hY = (hackerRect.top + 20) - arenaRect.top;
+
+            if (now < lightningActiveUntil) {
+                lightningGroup.innerHTML = '';
+
+                // Target points along the arch
+                const targetCount = 3 + Math.floor(Math.random() * 2);
+                for (let i = 0; i < targetCount; i++) {
+                    const t = 0.35 + Math.random() * 0.3; // target the upper arch
+                    const pt = getQuadraticBezierPoint(t, { x: archStartX, y: archStartY }, { x: archMidX, y: archMidY }, { x: archEndX, y: archEndY });
+
+                    const d = generateLightningBolt(hX, hY, pt.x, pt.y, 45);
+
+                    // Main bright core
+                    const pathCore = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    pathCore.setAttribute('d', d);
+                    pathCore.setAttribute('fill', 'none');
+                    pathCore.setAttribute('stroke', '#ffffff');
+                    pathCore.setAttribute('stroke-width', '2');
+                    pathCore.setAttribute('filter', 'url(#red-lightning-glow)');
+
+                    // Red energy outer glow
+                    const pathOuter = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    pathOuter.setAttribute('d', d);
+                    pathOuter.setAttribute('fill', 'none');
+                    pathOuter.setAttribute('stroke', '#ff0033');
+                    pathOuter.setAttribute('stroke-width', '4.5');
+                    pathOuter.setAttribute('stroke-linecap', 'round');
+                    pathOuter.setAttribute('opacity', '0.85');
+
+                    lightningGroup.appendChild(pathOuter);
+                    lightningGroup.appendChild(pathCore);
+
+                    // Impact spark circle
+                    const spark = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    spark.setAttribute('cx', pt.x);
+                    spark.setAttribute('cy', pt.y);
+                    spark.setAttribute('r', (4 + Math.random() * 6).toString());
+                    spark.setAttribute('fill', '#ff1a1a');
+                    spark.setAttribute('filter', 'url(#red-lightning-glow)');
+                    lightningGroup.appendChild(spark);
+                }
+            } else {
+                hackerAvatar.classList.remove('active-typing');
+                // Idle subtle whisper (intermittent single thin arc)
+                if (Math.random() > 0.88) {
+                    lightningGroup.innerHTML = '';
+                    const t = 0.45 + (Math.random() - 0.5) * 0.2;
+                    const pt = getQuadraticBezierPoint(t, { x: archStartX, y: archStartY }, { x: archMidX, y: archMidY }, { x: archEndX, y: archEndY });
+                    const d = generateLightningBolt(hX, hY, pt.x, pt.y, 20);
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    path.setAttribute('fill', 'none');
+                    path.setAttribute('stroke', 'rgba(255, 30, 30, 0.4)');
+                    path.setAttribute('stroke-width', '1.5');
+                    lightningGroup.appendChild(path);
+                } else if (Math.random() > 0.6) {
+                    lightningGroup.innerHTML = '';
+                }
+            }
+
+            requestAnimationFrame(renderLightning);
+        }
+        requestAnimationFrame(renderLightning);
+
+        // ------------------------------------------------------------
+        // 5. AUDIO SYNTHESIZER (Web Audio API)
+        // ------------------------------------------------------------
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playBeep(freq = 600, duration = 0.08) {
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        function playElectricCrackle() {
+            try {
+                const ctx = getAudioContext();
+                const bufferSize = ctx.sampleRate * 0.06;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.4));
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800 + Math.random() * 1200;
+                const gain = ctx.createGain();
+                gain.gain.value = 0.12;
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+                noise.start();
+            } catch(e) {}
+        }
+
+        // ------------------------------------------------------------
+        // 6. KALI LINUX TERMINAL COMMAND HANDLER
+        // ------------------------------------------------------------
+        const termInput = document.getElementById('term-input');
+        const termOutputArea = document.getElementById('term-output-area');
+        const terminalScreen = document.getElementById('terminal-screen');
+        const loginUser = document.getElementById('login-user');
+        const loginPwd = document.getElementById('login-pwd');
+        const loginFeedback = document.getElementById('login-feedback');
+        const victoryModal = document.getElementById('victory-modal');
+
+        // Form Login validation logic
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const u = loginUser.value.trim();
+            const p = loginPwd.value.trim();
+
+            if (u === 'admin_rssi' && p === 'SuperSecret2026') {
+                loginFeedback.textContent = "Accès autorisé ! Redirection en cours...";
+                loginFeedback.className = "login-feedback success";
+                loginUser.classList.add('filled');
+                loginPwd.classList.add('filled');
+                playBeep(1000, 0.25);
+                setTimeout(() => {
+                    window.location.href = 'algofound.html';
+                }, 700);
+            } else {
+                loginFeedback.textContent = "mots de passe ou nom d'utilisateur incorrect";
+                loginFeedback.className = "login-feedback error shake";
+                playBeep(240, 0.2);
+                setTimeout(() => {
+                    loginFeedback.classList.remove('shake');
+                }, 400);
+            }
+        }
+
+        const cmdHistory = [];
+        let historyIndex = -1;
+
+        // Animate lightning on every keystroke
+        termInput.addEventListener('input', () => {
+            triggerLightning();
+        });
+
+        termInput.addEventListener('keydown', (e) => {
+            triggerLightning();
+
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const rawCmd = termInput.value.trim();
+                termInput.value = '';
+                if (rawCmd) {
+                    cmdHistory.push(rawCmd);
+                    historyIndex = cmdHistory.length;
+                    handleCommand(rawCmd);
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    termInput.value = cmdHistory[historyIndex];
+                }
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (historyIndex < cmdHistory.length - 1) {
+                    historyIndex++;
+                    termInput.value = cmdHistory[historyIndex];
+                } else {
+                    historyIndex = cmdHistory.length;
+                    termInput.value = '';
+                }
+            } else if (e.key === 'Tab') {
+                e.preventDefault();
+                autoCompleteCommand(termInput.value);
+            }
+        });
+
+        function printLine(text, type = '') {
+            const div = document.createElement('div');
+            div.className = 'term-line ' + type;
+            div.textContent = text;
+            termOutputArea.appendChild(div);
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+        }
+
+        function printHTML(html, type = '') {
+            const div = document.createElement('div');
+            div.className = 'term-line ' + type;
+            div.innerHTML = html;
+            termOutputArea.appendChild(div);
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+        }
+
+        function printPromptEcho(cmd) {
+            printHTML(`<span style="color:#38bdf8">┌──(</span><span style="color:#ef4444">utilisateur㉿kali</span><span style="color:#38bdf8">)-[</span>~<span style="color:#38bdf8">]</span><br><span style="color:#38bdf8">└─$</span> <strong>${escapeHTML(cmd)}</strong>`, 'cmd-echo');
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function autoCompleteCommand(input) {
+            const suggestions = [
+                'sudo arp-scan --localnet',
+                'nmap 192.168.1.1',
+                'nmap 192.168.68.1',
+                'nmap 192.168.20.1',
+                'nmap 192.168.41.1',
+                'sudo tcpdump -i eth0 -A port 80',
+                'sudo tcpdump -i eth0 -A port 443',
+                'sudo tshark -i eth0 -Y http',
+                'clear',
+                'help'
+            ];
+            const match = suggestions.find(s => s.startsWith(input));
+            if (match) {
+                termInput.value = match;
+            }
+        }
+
+        function handleCommand(cmd) {
+            printPromptEcho(cmd);
+            triggerLightning();
+
+            const trimmed = cmd.toLowerCase().trim();
+
+            if (trimmed === 'clear') {
+                termOutputArea.innerHTML = '';
+                return;
+            }
+
+            if (trimmed === 'help') {
+                printLine("Commandes utiles disponibles :", "info");
+                printLine("  sudo arp-scan --localnet         : Découvrir les machines actives sur le réseau local", "dim");
+                printLine("  nmap <adresse_IP>                : Vérifier l'état de la cible et les ports ouverts (80, 443)", "dim");
+                printLine("  sudo tcpdump -i eth0 -A port 80  : Écouter le trafic HTTP non chiffré sur le port 80", "dim");
+                printLine("  sudo tcpdump -i eth0 -A port 443 : Écouter le trafic HTTPS chiffré sur le port 443", "dim");
+                printLine("  clear                            : Effacer l'écran du terminal", "dim");
+                return;
+            }
+
+            // --------------------------------------------------------
+            // COMMANDE 1 : ARP-SCAN
+            // Constraint:
+            // In HTTPS mode: 192.168.1.1 and 192.168.68.1
+            // In HTTP mode:  192.168.20.1 and 192.168.41.1
+            // --------------------------------------------------------
+            if (trimmed.includes('arp-scan')) {
+                printLine("Interface: eth0, type: EN10MB, MAC: 00:0c:29:a4:b2:10, IPv4: " + (NET_CONFIG.currentMode === 'HTTPS' ? "192.168.1.50" : "192.168.20.50"), "dim");
+                printLine("Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)", "dim");
+                
+                setTimeout(() => {
+                    if (NET_CONFIG.currentMode === 'HTTPS') {
+                        printLine("192.168.1.1     00:11:22:33:44:55       Routeur-Passerelle", "success");
+                        printLine("192.168.68.1    aa:bb:cc:dd:ee:01       Poste-RSSI-SSL", "success");
+                        printLine("\n2 packets received by filter, 2 hosts responding", "dim");
+                    } else {
+                        printLine("192.168.20.1    00:11:22:33:44:99       Routeur-Local", "success");
+                        printLine("192.168.41.1    aa:bb:cc:dd:ee:77       Poste-RSSI-Unencrypted", "warning");
+                        printLine("\n2 packets received by filter, 2 hosts responding", "dim");
+                    }
+                }, 200);
+                return;
+            }
+
+            // --------------------------------------------------------
+            // COMMANDE 2 : NMAP
+            // --------------------------------------------------------
+            if (trimmed.startsWith('nmap')) {
+                printLine("Starting Nmap 7.94 ( https://nmap.org ) at 2026-11-20 19:40 CET", "dim");
+
+                const targetMode = NET_CONFIG.currentMode;
+
+                // Extract IP
+                const ipMatch = trimmed.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+                const targetIp = ipMatch ? ipMatch[0] : null;
+
+                setTimeout(() => {
+                    if (!targetIp) {
+                        printLine("Nmap: Vous devez spécifier une adresse IP cible (ex: nmap 192.168.1.10)", "error");
+                        return;
+                    }
+
+                    // Checks based on current mode
+                    if (targetMode === 'HTTPS') {
+                        if (targetIp === '192.168.68.1') {
+                            printLine(`Nmap scan report for 192.168.68.1 (Poste-RSSI)`, "info");
+                            printLine("Host is up (0.0019s latency).", "success");
+                            printLine("Not shown: 999 closed tcp ports (reset)", "dim");
+                            printLine("PORT    STATE SERVICE", "dim");
+                            printLine("443/tcp open  https", "success");
+                            printLine("Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds", "dim");
+                        } else if (targetIp === '192.168.1.1') {
+                            printLine(`Nmap scan report for 192.168.1.1 (Routeur-Passerelle)`, "info");
+                            printLine("Host is up (0.0012s latency).", "success");
+                            printLine("PORT    STATE SERVICE", "dim");
+                            printLine("443/tcp open  https", "success");
+                            printLine("Nmap done: 1 IP address (1 host up) scanned in 0.35 seconds", "dim");
+                        } else {
+                            // Target is down / blocked in HTTPS mode
+                            printLine(`Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn`, "warning");
+                            printLine(`Nmap done: 1 IP address (0 hosts up) scanned in 3.05 seconds`, "dim");
+                        }
+                    } else {
+                        // HTTP MODE
+                        if (targetIp === '192.168.41.1') {
+                            printLine(`Nmap scan report for 192.168.41.1 (Poste-RSSI-Unencrypted)`, "info");
+                            printLine("Host is up (0.0021s latency).", "success");
+                            printLine("Not shown: 999 closed tcp ports (reset)", "dim");
+                            printLine("PORT   STATE SERVICE", "dim");
+                            printLine("80/tcp open  http", "warning");
+                            printLine("Nmap done: 1 IP address (1 host up) scanned in 0.38 seconds", "dim");
+                        } else if (targetIp === '192.168.20.1') {
+                            printLine(`Nmap scan report for 192.168.20.1 (Routeur-Local)`, "info");
+                            printLine("Host is up (0.0015s latency).", "success");
+                            printLine("PORT   STATE SERVICE", "dim");
+                            printLine("80/tcp open  http", "warning");
+                            printLine("Nmap done: 1 IP address (1 host up) scanned in 0.36 seconds", "dim");
+                        } else {
+                            // Target is down in HTTP mode
+                            printLine(`Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn`, "warning");
+                            printLine(`Nmap done: 1 IP address (0 hosts up) scanned in 3.05 seconds`, "dim");
+                        }
+                    }
+                }, 300);
+                return;
+            }
+
+            // --------------------------------------------------------
+            // COMMANDE 3 : TCPDUMP / TSHARK (INTERCEPTION)
+            // --------------------------------------------------------
+            if (trimmed.includes('tcpdump') || trimmed.includes('tshark')) {
+                printLine("tcpdump: verbose output suppressed, use -v[v]... for full protocol decode", "dim");
+                printLine("listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes", "dim");
+
+                const isPort80 = trimmed.includes('80') || trimmed.includes('http');
+                const isPort443 = trimmed.includes('443') || trimmed.includes('https');
+
+                setTimeout(() => {
+                    // CASE 1: HTTP MODE + LISTENING ON PORT 80 -> SUCCESS!
+                    if (NET_CONFIG.currentMode === 'HTTP' && (isPort80 || (!isPort443 && !trimmed.includes('port')))) {
+                        printLine("15:34:28.192041 IP 192.168.41.1.51240 > 192.168.20.1.80: Flags [P.], seq 1:412, ack 1, win 502, length 411: HTTP", "info");
+                        printLine("POST /login HTTP/1.1", "warning");
+                        printLine("Host: 192.168.41.1", "warning");
+                        printLine("User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:109.0)", "dim");
+                        printLine("Content-Type: application/x-www-form-urlencoded", "dim");
+                        printLine("Content-Length: 42", "dim");
+                        printLine("\nuser=admin_rssi&pwd=SuperSecret2026\n", "success");
+                        printLine("[+] PAQUET INTERCEPTÉ AVEC SUCCÈS ! Données d'authentification récupérées.", "success");
+
+                        // Update credentials form with intercepted data
+                        loginUser.value = 'admin_rssi';
+                        loginUser.classList.add('filled');
+                        loginPwd.value = 'SuperSecret2026';
+                        loginPwd.classList.add('filled');
+                        loginFeedback.textContent = "Identifiants interceptés !";
+                        loginFeedback.className = "login-feedback success";
+
+                        NET_CONFIG.intercepted = true;
+                        playBeep(1000, 0.2);
+
+                        setTimeout(() => {
+                            victoryModal.style.display = 'flex';
+                        }, 700);
+                        return;
+                    }
+
+                    // CASE 2: HTTPS MODE + LISTENING ON PORT 443 -> ENCRYPTED FAILURE
+                    if (NET_CONFIG.currentMode === 'HTTPS' && isPort443) {
+                        printLine("15:34:12.4512 IP 192.168.68.1.443 > 192.168.1.1.51432: Flags [P.], length 142", "dim");
+                        printLine("....TLSv1.3..Application Data...[DONNÉES CHIFFRÉES ILLISIBLES]...", "error");
+                        printLine("[!] ÉCHEC : Le flux est chiffré en TLS/HTTPS. Impossible de lire les identifiants.", "error");
+                        printLine("[!] Attendez que la communication bascule en HTTP non sécurisé !", "warning");
+                        return;
+                    }
+
+                    // CASE 3: HTTPS MODE + LISTENING ON PORT 80 -> NO TRAFFIC
+                    if (NET_CONFIG.currentMode === 'HTTPS' && isPort80) {
+                        printLine("^C", "dim");
+                        printLine("0 packets captured", "warning");
+                        printLine("0 packets received by filter", "dim");
+                        printLine("[!] Aucun trafic HTTP en clair sur le port 80 (Le flux actuel est sécurisé en HTTPS sur le port 443).", "warning");
+                        return;
+                    }
+
+                    // CASE 4: HTTP MODE + LISTENING ON PORT 443 -> NO HTTPS TRAFFIC
+                    if (NET_CONFIG.currentMode === 'HTTP' && isPort443) {
+                        printLine("^C", "dim");
+                        printLine("0 packets captured on port 443", "dim");
+                        printLine("[!] Aucun trafic HTTPS. La machine communique actuellement en HTTP (port 80).", "warning");
+                        return;
+                    }
+
+                    // DEFAULT FALLBACK
+                    printLine("tcpdump: aucun paquet correspondant intercepté.", "dim");
+                }, 400);
+                return;
+            }
+
+            // GENERAL LINUX COMMANDS
+            if (trimmed === 'ifconfig' || trimmed === 'ip a') {
+                const myIp = NET_CONFIG.currentMode === 'HTTPS' ? '192.168.1.50' : '192.168.20.50';
+                printLine("eth0: flags=4163<UP,BROADCAST,RUNNING,PROMISC,MULTICAST>  mtu 1500", "dim");
+                printLine(`        inet ${myIp}  netmask 255.255.255.0  broadcast 192.168.1.255`, "info");
+                printLine("        ether 00:0c:29:a4:b2:10  txqueuelen 1000  (Ethernet)", "dim");
+                return;
+            }
+
+            if (trimmed.startsWith('ping')) {
+                printLine(`PING cible (56 bytes of data)...`, "dim");
+                setTimeout(() => {
+                    printLine(`64 bytes from target: icmp_seq=1 ttl=64 time=0.452 ms`, "dim");
+                    printLine(`64 bytes from target: icmp_seq=2 ttl=64 time=0.418 ms`, "dim");
+                }, 200);
+                return;
+            }
+
+            // UNKNOWN COMMAND
+            printLine(`bash: ${cmd}: commande introuvable. Tape 'help' pour la liste.`, "error");
+        }
+
+        function closeVictoryModal() {
+            victoryModal.style.display = 'none';
+            window.location.href = 'algofound.html';
+        }
+
+        // Focus terminal on click anywhere on terminal
+        document.querySelector('.terminal-wrapper').addEventListener('click', () => {
+            termInput.focus();
+        });
+    </script>
+</body>
+</html>

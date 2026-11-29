@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous // Accès Restreint</title>
+    <link rel="stylesheet" href="Anonymous.css">
+</head>
+<body>
+
+    <!-- Texte animé se déplaçant aléatoirement sur toute la page -->
+    <div id="floating-secret" class="floating-secret">ACRS-36:sniper51</div>
+
+    <main class="anonymous-container">
+        <div class="logo-wrapper">
+            <img src="anonymous.jpg" alt="We Are Anonymous" class="anonymous-logo">
+        </div>
+
+        <form class="password-form" id="anonymous-form">
+            <input
+                type="password"
+                id="password-input"
+                class="password-input"
+                placeholder="Entrez le mot de passe"
+                autocomplete="off"
+                required
+            >
+            <div id="password-feedback" class="password-feedback"></div>
+        </form>
+    </main>
+
+    <a href="algofound.html" class="back-link">← Retour</a>
+
+    <script>
+        (function () {
+            const secretEl = document.getElementById('floating-secret');
+            const padding = 20;
+
+            function moveSecretRandomly() {
+                const maxX = Math.max(padding, window.innerWidth - secretEl.offsetWidth - padding);
+                const maxY = Math.max(padding, window.innerHeight - secretEl.offsetHeight - padding);
+
+                const randomX = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+                const randomY = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+
+                secretEl.style.left = randomX + 'px';
+                secretEl.style.top = randomY + 'px';
+            }
+
+            // Premier déplacement rapide après chargement, puis toutes les 2.2s
+            setTimeout(moveSecretRandomly, 150);
+            setInterval(moveSecretRandomly, 2200);
+
+            window.addEventListener('resize', moveSecretRandomly);
+
+            // Gestion de la soumission du mot de passe
+            const form = document.getElementById('anonymous-form');
+            const input = document.getElementById('password-input');
+            const feedback = document.getElementById('password-feedback');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const val = input.value.trim();
+                if (!val) return;
+
+                if (val === 'sniper51' || val === 'ACRS-36:sniper51') {
+                    feedback.textContent = 'Accès autorisé.';
+                    feedback.className = 'password-feedback success';
+                } else {
+                    feedback.textContent = 'Mot de passe incorrect.';
+                    feedback.className = 'password-feedback error';
+                    input.value = '';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
