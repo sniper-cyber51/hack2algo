@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saveurs du Faso // Recettes Traditionnelles du Burkina Faso</title>
+    <title>PROJET HOMINIDO51 // Serveur Confidentiel IA &amp; Super-Humain</title>
     <link rel="stylesheet" href="algofound.css">
 </head>
 
@@ -13,15 +13,15 @@
     <div class="app-layout">
 
         <!-- ========================================================================= -->
-        <!-- PARTIE GAUCHE : EXPLORATEUR DE DOSSIER SOURCE (FICHIERS JPG, CSS, TXT, PDF)-->
+        <!-- PARTIE GAUCHE : EXPLORATEUR DU SERVEUR CONFIDENTIEL HOMINIDO51            -->
         <!-- ========================================================================= -->
         <aside class="explorer-sidebar">
             <div class="explorer-header">
                 <div class="explorer-title-box">
-                    <span class="folder-icon-large">📂</span>
+                    <span class="folder-icon-large">🗄️</span>
                     <div>
-                        <div class="explorer-title">Dossier Source</div>
-                        <div class="explorer-subtitle">Archives &amp; Ressources média</div>
+                        <div class="explorer-title">Serveur Hominido51</div>
+                        <div class="explorer-subtitle">/srv/classified/hominido51/</div>
                     </div>
                 </div>
 
@@ -29,121 +29,118 @@
                 <div class="search-box">
                     <span class="search-icon">🔍</span>
                     <input type="text" id="file-search-input" class="search-input"
-                        placeholder="Filtrer les fichiers...">
+                        placeholder="Filtrer les archives...">
                 </div>
             </div>
 
-            <!-- Arborescence du dossier -->
+            <!-- Arborescence du serveur -->
             <div class="folder-tree">
 
                 <div class="folder-group">
-                    <div class="folder-group-header" onclick="toggleFolder('dossier-recettes')">
+                    <div class="folder-group-header" onclick="toggleFolder('dossier-hominido51')">
                         <div class="folder-group-name">
                             <span id="folder-arrow">▼</span>
-                            <span>📁 Dossier_Recettes_Faso/</span>
+                            <span>📁 /classified/hominido51/</span>
                         </div>
-                        <span class="folder-badge-count" id="file-count-badge">9 fichiers</span>
+                        <span class="folder-badge-count" id="file-count-badge">12 fichiers</span>
                     </div>
 
-                    <!-- ============================================================ -->
-                    <!-- EMPLACEMENT 1 (HTML) : LISTE DES FICHIERS DU DOSSIER         -->
-                    <!-- Pour ajouter un fichier manuellement en HTML, dupliquez un  -->
-                    <!-- bloc <li> ci-dessous avec le nom et le chemin de votre fichier-->
-                    <!-- ============================================================ -->
                     <ul class="file-list" id="file-list-container">
 
-                        <!-- Fichiers Images (JPG) -->
                         <li class="file-item"
-                            onclick="openFilePreview('riz_gras.jpg', 'image', 'Riz Gras Burkinabè au Poulet')">
+                            onclick="openFilePreview('hominid_ia.jpg', 'image', 'Interface Corticale Humain-IA // Sujet H-51')">
                             <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">riz_gras.jpg</span>
+                                <span class="file-type-icon">🧠</span>
+                                <span class="file-name">hominid_ia.jpg</span>
                             </div>
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="riz_gras.jpg" download="riz_gras.jpg" class="file-download-btn"
-                                    title="Télécharger riz_gras.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                <a href="hominid_ia.jpg" download="hominid_ia.jpg" class="file-download-btn"
+                                    title="Télécharger hominid_ia.jpg" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
                         <li class="file-item"
-                            onclick="openFilePreview('bissap.jpg', 'image', 'Bissap Frais à la Menthe')">
+                            onclick="openFilePreview('circuit_brain.jpg', 'image', 'Cartographie Synaptique Quantique')">
                             <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">bissap.jpg</span>
+                                <span class="file-type-icon">⚡</span>
+                                <span class="file-name">circuit_brain.jpg</span>
                             </div>
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="bissap.jpg" download="bissap.jpg" class="file-download-btn"
-                                    title="Télécharger bissap.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
-                            </div>
-                        </li>
-
-                        <li class="file-item" onclick="openFilePreview('gombo.jpg', 'image', 'Sauce Gombo Frais')">
-                            <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">gombo.jpg</span>
-                            </div>
-                            <div class="file-actions-right">
-                                <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="gombo.jpg" download="gombo.jpg" class="file-download-btn"
-                                    title="Télécharger gombo.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                <a href="circuit_brain.jpg" download="circuit_brain.jpg" class="file-download-btn"
+                                    title="Télécharger circuit_brain.jpg" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
                         <li class="file-item"
-                            onclick="openFilePreview('degue.jpg', 'image', 'Dêguê au Mil & Lait Caillé')">
+                            onclick="openFilePreview('neuro_gears.jpg', 'image', 'Modèle d\'Optimisation Cognitive')">
                             <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">degue.jpg</span>
+                                <span class="file-type-icon">⚙️</span>
+                                <span class="file-name">neuro_gears.jpg</span>
                             </div>
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="degue.jpg" download="degue.jpg" class="file-download-btn"
-                                    title="Télécharger degue.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
-                            </div>
-                        </li>
-
-                        <li class="file-item" onclick="openFilePreview('babenda.jpg', 'image', 'Babenda Traditionnel')">
-                            <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">babenda.jpg</span>
-                            </div>
-                            <div class="file-actions-right">
-                                <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="babenda.jpg" download="babenda.jpg" class="file-download-btn"
-                                    title="Télécharger babenda.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                <a href="neuro_gears.jpg" download="neuro_gears.jpg" class="file-download-btn"
+                                    title="Télécharger neuro_gears.jpg" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
                         <li class="file-item"
-                            onclick="openFilePreview('benga.jpg', 'image', 'Benga aux Haricots Niébé')">
+                            onclick="openFilePreview('server_racks.jpg', 'image', 'Cluster Serveur Hominido51 - Salle Blanche')">
                             <div class="file-main-info">
-                                <span class="file-type-icon">🖼️</span>
-                                <span class="file-name">benga.jpg</span>
+                                <span class="file-type-icon">🖥️</span>
+                                <span class="file-name">server_racks.jpg</span>
                             </div>
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-jpg">JPG</span>
-                                <a href="benga.jpg" download="benga.jpg" class="file-download-btn"
-                                    title="Télécharger benga.jpg" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                <a href="server_racks.jpg" download="server_racks.jpg" class="file-download-btn"
+                                    title="Télécharger server_racks.jpg" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
-                        <!-- Fichier Texte (TXT) -->
                         <li class="file-item"
-                            onclick="openFilePreview('secret_chef.txt', 'text', 'Notes Confidentielles du Chef (Soumbala, Épices)')">
+                            onclick="openFilePreview('server_arch.webp', 'image', 'Topologie Réseau Serveur-Clients IA')">
+                            <div class="file-main-info">
+                                <span class="file-type-icon">🌐</span>
+                                <span class="file-name">server_arch.webp</span>
+                            </div>
+                            <div class="file-actions-right">
+                                <span class="file-meta-pill meta-jpg">WEBP</span>
+                                <a href="server_arch.webp" download="server_arch.webp" class="file-download-btn"
+                                    title="Télécharger server_arch.webp" onclick="event.stopPropagation()">📥</a>
+                            </div>
+                        </li>
+
+                        <li class="file-item"
+                            onclick="openFilePreview('lab_workstation.jpg', 'image', 'Poste de Contrôle Neural #04')">
+                            <div class="file-main-info">
+                                <span class="file-type-icon">🛰️</span>
+                                <span class="file-name">lab_workstation.jpg</span>
+                            </div>
+                            <div class="file-actions-right">
+                                <span class="file-meta-pill meta-jpg">JPG</span>
+                                <a href="lab_workstation.jpg" download="lab_workstation.jpg" class="file-download-btn"
+                                    title="Télécharger lab_workstation.jpg" onclick="event.stopPropagation()">📥</a>
+                            </div>
+                        </li>
+
+                        <li class="file-item"
+                            onclick="openFilePreview('intrusion_alert.jpg', 'image', 'Alerte Intrusion // Menace Externe')">
+                            <div class="file-main-info">
+                                <span class="file-type-icon">🚨</span>
+                                <span class="file-name">intrusion_alert.jpg</span>
+                            </div>
+                            <div class="file-actions-right">
+                                <span class="file-meta-pill meta-jpg">JPG</span>
+                                <a href="intrusion_alert.jpg" download="intrusion_alert.jpg" class="file-download-btn"
+                                    title="Télécharger intrusion_alert.jpg" onclick="event.stopPropagation()">📥</a>
+                            </div>
+                        </li>
+
+                        <!-- Notes confidentielles -->
+                        <li class="file-item"
+                            onclick="openFilePreview('secret_chef.txt', 'text', 'Journal Confidentiel // Protocole Hominido51')">
                             <div class="file-main-info">
                                 <span class="file-type-icon">📝</span>
                                 <span class="file-name">secret_chef.txt</span>
@@ -151,15 +148,13 @@
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-txt">TXT</span>
                                 <a href="secret_chef.txt" download="secret_chef.txt" class="file-download-btn"
-                                    title="Télécharger secret_chef.txt" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                    title="Télécharger secret_chef.txt" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
-                        <!-- Fichier Style (CSS) -->
+                        <!-- Feuille de style -->
                         <li class="file-item"
-                            onclick="openFilePreview('algofound.css', 'code', 'Feuille de Style algofound.css')">
+                            onclick="openFilePreview('algofound.css', 'code', 'Configuration Interface Serveur algofound.css')">
                             <div class="file-main-info">
                                 <span class="file-type-icon">🎨</span>
                                 <span class="file-name">algofound.css</span>
@@ -167,43 +162,59 @@
                             <div class="file-actions-right">
                                 <span class="file-meta-pill meta-css">CSS</span>
                                 <a href="algofound.css" download="algofound.css" class="file-download-btn"
-                                    title="Télécharger algofound.css" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                    title="Télécharger algofound.css" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
-                        <!-- Fichier PDF -->
+                        <!-- Script de chiffrement -->
                         <li class="file-item"
-                            onclick="openFilePreview('algorithme de chiffrement.py', 'pdf', 'algorithmes de chiffrement')">
+                            onclick="openFilePreview('ACRS-36.py', 'code', 'Algorithme de chiffrement ACRS-36.py')">
                             <div class="file-main-info">
-                                <span class="file-type-icon">📕</span>
+                                <span class="file-type-icon">🔐</span>
                                 <span class="file-name">ACRS-36.py</span>
                             </div>
                             <div class="file-actions-right">
-                                <span class="file-meta-pill meta-pdf">PDF</span>
+                                <span class="file-meta-pill meta-pdf">PY</span>
                                 <a href="ACRS-36.py" download="ACRS-36.py" class="file-download-btn"
-                                    title="Télécharger le fichier" onclick="event.stopPropagation()">
-                                    📥
-                                </a>
+                                    title="Télécharger ACRS-36.py" onclick="event.stopPropagation()">📥</a>
+                            </div>
+                        </li>
+
+                        <!-- Document PDF Algèbre -->
+                        <li class="file-item"
+                            onclick="openFilePreview('Algebre.pdf', 'pdf', 'Cours &amp; Matrices — Algèbre Linéaire Hominido51')">
+                            <div class="file-main-info">
+                                <span class="file-type-icon">📕</span>
+                                <span class="file-name">Algebre.pdf</span>
+                            </div>
+                            <div class="file-actions-right">
+                                <span class="file-meta-pill meta-pdf">PDF</span>
+                                <a href="Algebre.pdf" download="Algebre.pdf" class="file-download-btn"
+                                    title="Télécharger Algebre.pdf" onclick="event.stopPropagation()">📥</a>
+                            </div>
+                        </li>
+
+                        <!-- Fichier Photoshop PSD -->
+                        <li class="file-item"
+                            onclick="openFilePreview('CHITIR.psd', 'psd', 'Maquette Graphique Source CHITIR.psd')">
+                            <div class="file-main-info">
+                                <span class="file-type-icon">🖌️</span>
+                                <span class="file-name">CHITIR.psd</span>
+                            </div>
+                            <div class="file-actions-right">
+                                <span class="file-meta-pill meta-css">PSD</span>
+                                <a href="CHITIR.psd" download="CHITIR.psd" class="file-download-btn"
+                                    title="Télécharger CHITIR.psd" onclick="event.stopPropagation()">📥</a>
                             </div>
                         </li>
 
                     </ul>
                 </div>
-
-                <!-- Guide d'aide pour l'utilisateur sur l'ajout de fichiers -->
-                <!-- <div class="sidebar-help-card">
-                    <strong>💡 Comment ajouter vos fichiers :</strong><br>
-                    1. Déposez votre fichier (<code>.jpg</code>, <code>.txt</code>, <code>.css</code>, <code>.pdf</code>) dans le dossier du projet.<br>
-                    2. Ajoutez simplement une ligne dans la liste JavaScript <code>FICHIERS_SOURCE</code> (en bas de <code>algofound.html</code>).
-                </div>
-
-            </div> -->
+            </div>
         </aside>
 
         <!-- ========================================================================= -->
-        <!-- PARTIE DROITE : CONTENU DU SITE - RECETTES DU BURKINA FASO                -->
+        <!-- PARTIE DROITE : SERVEUR CONFIDENTIEL - PROJET HOMINIDO51                  -->
         <!-- ========================================================================= -->
         <main class="main-content">
 
@@ -212,16 +223,16 @@
                 <div class="header-brand">
                     <div class="site-badge">
                         <span class="badge-dot"></span>
-                        <span>SESSION SÉCURISÉE // ALGOFOUND ACCÈS NIVEAU 3</span>
+                        <span>TOP SECRET // ACCRÉDITATION NIVEAU 3 // SERVEUR HOMINIDO-51</span>
                     </div>
-                    <h1 class="site-title">LES SAVEURS DU <span>FASO</span></h1>
-                    <p class="site-desc">Trésors culinaires et recettes traditionnelles du Burkina Faso — De Ouagadougou
-                        à Bobo-Dioulasso.</p>
+                    <h1 class="site-title">PROJET <span>HOMINIDO51</span></h1>
+                    <p class="site-desc">Base de données confidentielle — Programme d'augmentation super-humaine par
+                        symbiose neuronale et Intelligence Artificielle.</p>
                 </div>
 
                 <div class="header-actions">
-                    <!-- Bouton pour revenir vers la page Network.html -->
-                    <a href="Network.html" class="btn-network-back">
+                    <!-- Bouton pour revenir vers la page index.html -->
+                    <a href="index.html" class="btn-network-back">
                         <span>←</span>
                         <span>RETOUR RÉSEAU</span>
                     </a>
@@ -233,193 +244,188 @@
                 </div>
             </header>
 
-            <!-- Onglets de filtrage des recettes -->
+            <!-- Onglets de filtrage des dossiers confidentiels -->
             <div class="category-tabs">
-                <button class="tab-btn active" onclick="filterRecipes('all')">Toutes les Recettes (6)</button>
-                <button class="tab-btn" onclick="filterRecipes('plat')">Plats Principaux</button>
-                <button class="tab-btn" onclick="filterRecipes('sauce')">Sauces &amp; Légumes</button>
-                <button class="tab-btn" onclick="filterRecipes('boisson')">Boissons &amp; Douceurs</button>
+                <button class="tab-btn active" onclick="filterDossiers('all', this)">Toutes les Archives (6)</button>
+                <button class="tab-btn" onclick="filterDossiers('neuro', this)">Neuro-IA &amp; Cerveau</button>
+                <button class="tab-btn" onclick="filterDossiers('infra', this)">Infrastructure Serveur</button>
+                <button class="tab-btn" onclick="filterDossiers('secu', this)">Protocoles &amp; Sécurité</button>
             </div>
 
-            <!-- Grille des Recettes du Burkina Faso -->
+            <!-- Grille des Dossiers Confidentiels Hominido51 -->
             <section class="recipes-grid" id="recipes-grid">
 
-                <!-- 1. Riz Gras au Poulet -->
-                <article class="recipe-card" data-category="plat">
+                <!-- 1. Symbiose Corticale Humain-IA -->
+                <article class="recipe-card" data-category="neuro">
                     <div class="recipe-image-wrap">
-                        <img src="riz_gras.jpg" alt="Riz Gras au Poulet" class="recipe-img">
-                        <span class="recipe-category-tag">Plat National</span>
+                        <img src="hominid_ia.jpg" alt="Symbiose Corticale IA" class="recipe-img">
+                        <span class="recipe-category-tag">CLASSIFIÉ // SUJET H-51</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">Le Riz Gras au Poulet</h2>
+                        <h2 class="recipe-title">Symbiose Corticale IA</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 55 min</span>
-                            <span class="recipe-meta-item">🔥 Moyen</span>
-                            <span class="recipe-meta-item">📍 Ouagadougou</span>
+                            <span class="recipe-meta-item">🧬 Phase IV</span>
+                            <span class="recipe-meta-item">⚡ 4.8 THz</span>
+                            <span class="recipe-meta-item">🔒 Niveau 5</span>
                         </div>
                         <p class="recipe-desc">
-                            Le plat emblématique des fêtes burkinabè. Du riz étuvé mijoté dans un bouillon riche au
-                            soumbala traditionnel, garni de pilons de poulet dorés et de légumes croquants.
+                            Protocole de fusion directe entre le néocortex biologique du sujet H-51 et le noyau
+                            neuronal artificiel. Multiplication du traitement logique par 420× en temps réel.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Riz étuvé de Bagré</span>
-                            <span class="ing-tag">Poulet bicyclette</span>
-                            <span class="ing-tag">Soumbala de néré</span>
-                            <span class="ing-tag">Tomates &amp; Oignons</span>
+                            <span class="ing-tag">Interface Synapse-X</span>
+                            <span class="ing-tag">Noyau IA v9.4</span>
+                            <span class="ing-tag">Latence &lt; 0.2ms</span>
+                            <span class="ing-tag">Biométrie Active</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('riz_gras')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('symbiose')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
                 </article>
 
-                <!-- 2. Bissap Frais -->
-                <article class="recipe-card" data-category="boisson">
+                <!-- 2. Cartographie Synaptique Quantique -->
+                <article class="recipe-card" data-category="neuro">
                     <div class="recipe-image-wrap">
-                        <img src="bissap.jpg" alt="Bissap Frais" class="recipe-img">
-                        <span class="recipe-category-tag">Boisson / Nectar</span>
+                        <img src="circuit_brain.jpg" alt="Processeur Synaptique Quantique" class="recipe-img">
+                        <span class="recipe-category-tag">NEURO-ARCHITECTURE</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">Le Bissap Glacé à la Menthe</h2>
+                        <h2 class="recipe-title">Processeur Synaptique Quantique</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 20 min</span>
-                            <span class="recipe-meta-item">❄️ Rafraîchissant</span>
-                            <span class="recipe-meta-item">📍 Tout le Faso</span>
+                            <span class="recipe-meta-item">🧠 128B Neurones</span>
+                            <span class="recipe-meta-item">❄️ Cryo-Refroidi</span>
+                            <span class="recipe-meta-item">📡 Uplink Actif</span>
                         </div>
                         <p class="recipe-desc">
-                            Infusion parfumée de calices d'hibiscus séchés (karkadé), relevée de menthe fraîche
-                            froissée, d'un filet de fleur d'oranger et servie très fraîche avec des glaçons.
+                            Modélisation complète des 86 milliards de connexions synaptiques émulées sur silicium
+                            nanométrique pour anticiper les décisions motrices avant la conscience humaine.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Fleurs de Bissap rouge</span>
-                            <span class="ing-tag">Feuilles de menthe</span>
-                            <span class="ing-tag">Sucre de canne</span>
-                            <span class="ing-tag">Glaçons</span>
+                            <span class="ing-tag">Bus Optique 400Gbps</span>
+                            <span class="ing-tag">Mémoire Holographique</span>
+                            <span class="ing-tag">Puce Neuro-51</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('bissap')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('synaptique')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
                 </article>
 
-                <!-- 3. Sauce Gombo -->
-                <article class="recipe-card" data-category="sauce">
+                <!-- 3. Matrice Cognitive & Réflexes -->
+                <article class="recipe-card" data-category="neuro">
                     <div class="recipe-image-wrap">
-                        <img src="gombo.jpg" alt="Sauce Gombo" class="recipe-img">
-                        <span class="recipe-category-tag">Sauce Traditionnelle</span>
+                        <img src="neuro_gears.jpg" alt="Matrice Cognitive" class="recipe-img">
+                        <span class="recipe-category-tag">OPTIMISATION MOTRICE</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">La Sauce Gombo Frais</h2>
+                        <h2 class="recipe-title">Matrice Cognitive &amp; Réflexes</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 35 min</span>
-                            <span class="recipe-meta-item">🌿 Authentique</span>
-                            <span class="recipe-meta-item">📍 Bobo-Dioulasso</span>
+                            <span class="recipe-meta-item">⚙️ 4 Modules</span>
+                            <span class="recipe-meta-item">💪 Réflexes ×12</span>
+                            <span class="recipe-meta-item">🧪 Stabilité 98.4%</span>
                         </div>
                         <p class="recipe-desc">
-                            Une sauce savoureuse à base de jeunes gombos coupés en rondelles, cuisinés avec une pointe
-                            de potasse pour préserver la couleur verte et leur texture fondante, idéale pour le Tô de
-                            mil.
+                            Synchronisation des quatre lobes cognitifs via micro-impulsions prédictives. Permet au
+                            sujet Hominido51 de résoudre des calculs cryptographiques et tactiques instantanément.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Gombos frais coupés</span>
-                            <span class="ing-tag">Piments rouges</span>
-                            <span class="ing-tag">Poisson fumé</span>
-                            <span class="ing-tag">Huile rouge</span>
+                            <span class="ing-tag">Lobe Préfrontal IA</span>
+                            <span class="ing-tag">Cortex Moteur</span>
+                            <span class="ing-tag">Adrénaline Contrôlée</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('gombo')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('matrice')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
                 </article>
 
-                <!-- 4. Dêguê Traditionnel -->
-                <article class="recipe-card" data-category="boisson">
+                <!-- 4. Cluster Serveur Central Hominido51 -->
+                <article class="recipe-card" data-category="infra">
                     <div class="recipe-image-wrap">
-                        <img src="degue.jpg" alt="Dêguê" class="recipe-img">
-                        <span class="recipe-category-tag">Dessert / Boisson</span>
+                        <img src="server_racks.jpg" alt="Cluster Serveur Hominido51" class="recipe-img">
+                        <span class="recipe-category-tag">INFRASTRUCTURE CRITIQUE</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">Le Dêguê au Couscous de Mil</h2>
+                        <h2 class="recipe-title">Cluster Central Hominido51</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 25 min</span>
-                            <span class="recipe-meta-item">🥛 Gourmand</span>
-                            <span class="recipe-meta-item">📍 Région Ouest</span>
+                            <span class="recipe-meta-item">🖥️ 64 Racks GPU</span>
+                            <span class="recipe-meta-item">🔋 1.4 MW</span>
+                            <span class="recipe-meta-item">📍 Bunker Secteur 7</span>
                         </div>
                         <p class="recipe-desc">
-                            L'onctueuse rencontre entre de tendres granules de mil cuits à la vapeur et un lait caillé
-                            doux bien frais, légèrement sucré et parfumé à la muscade et à la vanille.
+                            Salle blanche hébergeant les poids neuronaux du modèle Hominido51. Isolation totale
+                            contre les attaques électromagnétiques et sauvegarde chiffrée par ACRS-36.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Couscous de petit mil</span>
-                            <span class="ing-tag">Lait caillé / Yaourt</span>
-                            <span class="ing-tag">Muscade râpée</span>
-                            <span class="ing-tag">Sucre vanillé</span>
+                            <span class="ing-tag">Chiffrement ACRS-36</span>
+                            <span class="ing-tag">Redondance N+2</span>
+                            <span class="ing-tag">Air-Gap Sécurisé</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('degue')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('cluster')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
                 </article>
 
-                <!-- 5. Babenda -->
-                <article class="recipe-card" data-category="sauce">
+                <!-- 5. Topologie Réseau Neural -->
+                <article class="recipe-card" data-category="infra">
                     <div class="recipe-image-wrap">
-                        <img src="babenda.jpg" alt="Babenda" class="recipe-img">
-                        <span class="recipe-category-tag">Spécialité Mossi</span>
+                        <img src="server_arch.webp" alt="Topologie Réseau Serveur" class="recipe-img">
+                        <span class="recipe-category-tag">TOPOLOGIE RÉSEAU</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">Le Babenda Royal</h2>
+                        <h2 class="recipe-title">Architecture Serveur — Clients 1-4</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 50 min</span>
-                            <span class="recipe-meta-item">🌾 Ancrage culturel</span>
-                            <span class="recipe-meta-item">📍 Plateau Central</span>
+                            <span class="recipe-meta-item">🌐 4 Nœuds Actifs</span>
+                            <span class="recipe-meta-item">📶 Flux Bidirectionnel</span>
+                            <span class="recipe-meta-item">🛡️ TLS / Tunnel</span>
                         </div>
                         <p class="recipe-desc">
-                            Mets traditionnel par excellence préparé lors des récoltes. Feuilles locales écrasées avec
-                            du riz concassé, de la pâte d'arachide grillée, des crevettes et du poisson séché.
+                            Schéma de distribution des requêtes entre le Serveur Central et les 4 unités terminales
+                            (Sujets H-51). Chaque client reçoit des mises à jour synaptiques en continu.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Feuilles d'oseille (Kudr)</span>
-                            <span class="ing-tag">Pâte d'arachide</span>
-                            <span class="ing-tag">Riz concassé</span>
-                            <span class="ing-tag">Crevettes &amp; Poisson</span>
+                            <span class="ing-tag">Client 1 : Alpha</span>
+                            <span class="ing-tag">Client 2 : Beta</span>
+                            <span class="ing-tag">Client 3 : Gamma</span>
+                            <span class="ing-tag">Client 4 : Delta</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('babenda')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('architecture')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
                 </article>
 
-                <!-- 6. Benga -->
-                <article class="recipe-card" data-category="plat">
+                <!-- 6. Station de Contrôle & Alerte Intrusion -->
+                <article class="recipe-card" data-category="secu">
                     <div class="recipe-image-wrap">
-                        <img src="benga.jpg" alt="Benga" class="recipe-img">
-                        <span class="recipe-category-tag">Plat Populaire</span>
+                        <img src="lab_workstation.jpg" alt="Station de Contrôle Neural" class="recipe-img">
+                        <span class="recipe-category-tag">CONTRE-MESURES // ALERTE</span>
                     </div>
                     <div class="recipe-body">
-                        <h2 class="recipe-title">Le Benga aux Haricots Niébé</h2>
+                        <h2 class="recipe-title">Surveillance &amp; Intrusion Détectée</h2>
                         <div class="recipe-meta-row">
-                            <span class="recipe-meta-item">⏱️ 40 min</span>
-                            <span class="recipe-meta-item">💪 Très nutritif</span>
-                            <span class="recipe-meta-item">📍 Kadiogo</span>
+                            <span class="recipe-meta-item">🚨 Alerte Rouge</span>
+                            <span class="recipe-meta-item">👁️ 4 Écrans Live</span>
+                            <span class="recipe-meta-item">🔐 Accès Restreint</span>
                         </div>
                         <p class="recipe-desc">
-                            Haricots niébé mijotés à perfection, servis avec une généreuse garniture d'oignons
-                            caramélisés à l'huile dorée, de la viande braisée et du piment pilé au soumbala.
+                            Poste d'observation des opérateurs du projet. Des tentatives d'exfiltration sur le port
+                            HTTP non chiffré ont été signalées — activation du protocole d'urgence Anonymous.
                         </p>
                         <div class="ingredients-list">
-                            <span class="ing-tag">Haricots niébé noirs</span>
-                            <span class="ing-tag">Oignons fondants</span>
-                            <span class="ing-tag">Piment vert pilé</span>
-                            <span class="ing-tag">Morceaux de viande</span>
+                            <span class="ing-tag">Logs Télémétrie</span>
+                            <span class="ing-tag">Pare-feu Kernel</span>
+                            <span class="ing-tag">Protocole ACRS-36</span>
                         </div>
-                        <button class="btn-view-recipe" onclick="openRecipeDetails('benga')">
-                            <span>Consulter la recette</span>
+                        <button class="btn-view-recipe" onclick="openDossierDetails('surveillance')">
+                            <span>Ouvrir le dossier</span>
                             <span>→</span>
                         </button>
                     </div>
@@ -447,9 +453,7 @@
                     <button class="modal-close-btn" onclick="closeFilePreview()">✕</button>
                 </div>
             </div>
-            <div class="modal-body" id="modal-file-content">
-                <!-- Contenu injecté dynamiquement (image, texte, code ou pdf) -->
-            </div>
+            <div class="modal-body" id="modal-file-content"></div>
             <div class="modal-footer">
                 <span id="modal-file-info">Type de fichier</span>
                 <div style="display:flex; gap:10px; align-items:center;">
@@ -469,182 +473,124 @@
     </div>
 
     <!-- ============================================================ -->
-    <!-- MODAL DÉTAILS RECETTE                                        -->
+    <!-- MODAL DÉTAILS DOSSIER CONFIDENTIEL                           -->
     <!-- ============================================================ -->
     <div id="recipe-modal" class="preview-modal">
         <div class="modal-container">
             <div class="modal-header">
                 <div class="modal-title" id="recipe-modal-title">
-                    <span>🍲 Fiche Recette Complète</span>
+                    <span>🔒 Dossier Confidentiel Hominido51</span>
                 </div>
-                <button class="modal-close-btn" onclick="closeRecipeModal()">✕</button>
+                <button class="modal-close-btn" onclick="closeDossierModal()">✕</button>
             </div>
-            <div class="modal-body" id="recipe-modal-body" style="align-items: flex-start; line-height: 1.7;">
-                <!-- Détails injectés dynamiquement -->
-            </div>
+            <div class="modal-body" id="recipe-modal-body" style="align-items: flex-start; line-height: 1.7;"></div>
             <div class="modal-footer">
-                <span>Tradition culinaire du Burkina Faso</span>
-                <button class="tab-btn" onclick="closeRecipeModal()">Fermer</button>
+                <span>ARCHIVE CLASSIFIÉE // PROJET HOMINIDO-51</span>
+                <button class="tab-btn" onclick="closeDossierModal()">Fermer</button>
             </div>
         </div>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- JAVASCRIPT : GESTION DU DOSSIER, AJOUT DE FICHIERS ET INTERACTIVITÉ       -->
+    <!-- JAVASCRIPT : EXPLORATEUR SERVEUR & DOSSIERS CONFIDENTIELS HOMINIDO51      -->
     <!-- ========================================================================= -->
     <script>
-        /*
-        ==============================================================================
-        ZONE D'AJOUT DE VOS FICHIERS SOURCES DANS LE DOSSIER (À MODIFIER ICI)
-        ==============================================================================
-        Pour ajouter un nouveau fichier dans le dossier de gauche :
-        Ajoutez simplement une ligne dans le tableau ci-dessous avec :
-          - name : nom du fichier avec son extension
-          - type : 'image' (pour jpg/png), 'text' (pour txt), 'code' (pour css/js), ou 'pdf'
-          - label : description conviviale
-        ==============================================================================
-        */
-        const FICHIERS_SOURCE = [
-            { name: 'riz_gras.jpg', type: 'image', label: 'Photo : Riz Gras au Poulet', path: 'riz_gras.jpg' },
-            { name: 'bissap.jpg', type: 'image', label: 'Photo : Jus de Bissap Frais', path: 'bissap.jpg' },
-            { name: 'gombo.jpg', type: 'image', label: 'Photo : Sauce Gombo Traditionnelle', path: 'gombo.jpg' },
-            { name: 'degue.jpg', type: 'image', label: 'Photo : Dêguê au Couscous de Mil', path: 'degue.jpg' },
-            { name: 'babenda.jpg', type: 'image', label: 'Photo : Plat de Babenda Royal', path: 'babenda.jpg' },
-            { name: 'benga.jpg', type: 'image', label: 'Photo : Benga aux Haricots Niébé', path: 'benga.jpg' },
-            { name: 'secret_chef.txt', type: 'text', label: 'Notes secrètes du Chef Burkinabè', path: 'secret_chef.txt' },
-            { name: 'algofound.css', type: 'code', label: 'Feuille de styles du site', path: 'algofound.css' },
-            { name: 'Correction_CTF_CyberGuard.pdf', type: 'pdf', label: 'Documentation officielle PDF', path: 'Correction_CTF_CyberGuard.pdf' }
-        ];
-
-        // -------------------------------------------------------------
-        // DÉTAILS COMPLETS DES RECETTES DU BURKINA FASO
-        // -------------------------------------------------------------
-        const RECETTES_DATA = {
-            riz_gras: {
-                title: "Le Riz Gras au Poulet Bicyclette",
-                img: "riz_gras.jpg",
-                ingredients: [
-                    "1 kg de riz étuvé de Bagré (Burkina)",
-                    "4 à 6 pilons ou morceaux de poulet bicyclette",
-                    "3 cuillères de soumbala pilé",
-                    "3 oignons émincés et 4 gousses d'ail",
-                    "1 boîte de concentré de tomate + 3 tomates fraîches",
-                    "Légumes : carottes en rondelles, chou, poivrons",
-                    "Huile d'arachide, sel, piment frais entier"
+        const DOSSIERS_DATA = {
+            symbiose: {
+                title: "Dossier H-51 // Symbiose Corticale Humain-IA",
+                img: "hominid_ia.jpg",
+                specs: [
+                    "Identifiant du sujet : HOMINIDO-51-ALPHA",
+                    "Fréquence de synchronisation : 4.8 THz bidirectionnelle",
+                    "Capacité de rétention mémorielle : 99.98% sans perte",
+                    "Température corticale régulée : 36.8°C (refroidissement vasculaire)",
+                    "Statut : Fusion cognitive stable — Phase IV validée"
                 ],
-                etapes: [
-                    "Faites dorer les morceaux de poulet préalablement assaisonnés dans l'huile chaude.",
-                    "Retirez le poulet, puis faites revenir les oignons et le soumbala pour libérer l'arôme boisé.",
-                    "Ajoutez la tomate concentrée et les tomates fraîches mixées, laissez mijoter 10 min.",
-                    "Mouillez avec de l'eau, ajoutez les légumes et remettez le poulet. Laissez cuire 20 minutes.",
-                    "Lavez le riz étuvé, versez-le dans le bouillon frémissant, couvrez hermétiquement et baissez le feu.",
-                    "Laissez cuire à feu doux pendant 25 minutes jusqu'à absorption complète. Servez bien chaud !"
+                protocole: [
+                    "Initialiser le pont optique entre l'implant occipital et le cœur IA.",
+                    "Calibrer les ondes gamma (40-100 Hz) pour éviter la surcharge synaptique.",
+                    "Activer l'assistant prédictif temps réel sur le cortex préfrontal.",
+                    "Vérifier l'intégrité du chiffrement ACRS-36 sur le canal de télémétrie."
                 ]
             },
-            bissap: {
-                title: "Le Bissap Frais à la Menthe",
-                img: "bissap.jpg",
-                ingredients: [
-                    "200 g de fleurs d'hibiscus séchées (Bissap)",
-                    "1 bouquet de menthe fraîche",
-                    "150 g de sucre de canne (selon goût)",
-                    "2 sachets de sucre vanillé",
-                    "Quelques gouttes d'arôme de fleur d'oranger ou jus d'ananas frais",
-                    "1,5 litre d'eau de source",
-                    "Glaçons"
+            synaptique: {
+                title: "Dossier H-51 // Processeur Synaptique Quantique",
+                img: "circuit_brain.jpg",
+                specs: [
+                    "Architecture : Réseau neuromorphique hybride 128 milliards de nœuds",
+                    "Bande passante intra-crânienne : 400 Gbps optique",
+                    "Consommation énergétique : 18 Watts (auto-alimenté par bio-glucose)",
+                    "Latence de réponse motrice : 0.19 millisecondes"
                 ],
-                etapes: [
-                    "Rincez soigneusement les fleurs de bissap à l'eau froide pour enlever la poussière.",
-                    "Dans une grande casserole, portez l'eau à ébullition avec les fleurs et les feuilles de menthe.",
-                    "Laissez bouillir 15 minutes, puis éteignez le feu et laissez infuser jusqu'à refroidissement.",
-                    "Filtrez le jus à travers une passoire fine.",
-                    "Ajoutez le sucre, la vanille et l'arôme choisi. Mélangez bien.",
-                    "Mettez au frais au moins 2 heures et servez avec des glaçons bien frais."
+                protocole: [
+                    "Cartographier les voies dopaminergiques et glutamatergiques.",
+                    "Injecter les poids synaptiques optimisés via le bus quantique.",
+                    "Isoler les signaux parasites durant les phases de sommeil paradoxal."
                 ]
             },
-            gombo: {
-                title: "La Sauce Gombo Frais Burkinabè",
-                img: "gombo.jpg",
-                ingredients: [
-                    "300 g de gombos frais",
-                    "1 pincée de potasse naturelle (pour préserver le vert et le filant)",
-                    "200 g de poisson fumé ou viande précuite",
-                    "2 oignons, 2 tomates fraîches",
-                    "2 cuillères de soumbala",
-                    "Huile végétale ou huile de palme rouge",
-                    "Piments frais entiers"
+            matrice: {
+                title: "Dossier H-51 // Matrice Cognitive & Réflexes",
+                img: "neuro_gears.jpg",
+                specs: [
+                    "Vitesse de réaction motrice : ×12 par rapport à la moyenne humaine",
+                    "Analyse balistique et spatiale : 1400 calculs / seconde",
+                    "Gestion autonome du stress et du cortisol sanguin",
+                    "Taux de réussite aux tests de surcharge : 98.4%"
                 ],
-                etapes: [
-                    "Lavez et équeutez les gombos, puis découpez-les en fines rondelles.",
-                    "Faites bouillir de l'eau avec la pincée de potasse, plongez les gombos et battez au fouet 8 min.",
-                    "Dans une autre casserole, faites revenir les oignons, les tomates et le poisson fumé avec le soumbala.",
-                    "Incorporez la préparation de gombo battu à la sauce tomate.",
-                    "Laissez mijoter à feu doux pendant 15 minutes en remuant régulièrement. Accompagnez de Tô de mil ou de riz blanc."
+                protocole: [
+                    "Synchroniser les 4 modules (Perception, Calcul, Décision, Exécution).",
+                    "Limiter le mode surcadencé (Overclock) à 15 minutes consécutives.",
+                    "Journaliser chaque anomalie dans le serveur central."
                 ]
             },
-            degue: {
-                title: "Le Dêguê Traditionnel au Mil & Lait Caillé",
-                img: "degue.jpg",
-                ingredients: [
-                    "250 g de couscous de petit mil (arraw / thiakry)",
-                    "500 ml de lait caillé doux ou yaourt crémeux",
-                    "200 ml de lait concentré non sucré",
-                    "1 cuillère à café d'extrait de vanille",
-                    "1/2 cuillère à café de muscade râpée",
-                    "Sucre selon goût"
+            cluster: {
+                title: "Dossier H-51 // Cluster Serveur Central",
+                img: "server_racks.jpg",
+                specs: [
+                    "Localisation : Bunker Souterrain Secteur 7 (Coordonnées chiffrées)",
+                    "Capacité : 64 baies haute densité refroidies par immersion",
+                    "Stockage classifié : 4.2 Pétaoctets de séquences génomiques et IA",
+                    "Sécurité physique : Sas biométrique + Chiffrement ACRS-36"
                 ],
-                etapes: [
-                    "Faites cuire les grains de mil à la vapeur (ou dans un peu d'eau tiède) jusqu'à ce qu'ils soient tendres.",
-                    "Laissez refroidir complètement le mil.",
-                    "Dans un grand saladier, mélangez le lait caillé, le lait concentré, la muscade, le sucre et la vanille.",
-                    "Incorporez délicatement les granules de mil refroidis.",
-                    "Placez au réfrigérateur pendant 1 heure avant de déguster à la cuillère ou à la louche."
+                protocole: [
+                    "Maintenir l'isolation Air-Gap des baies contenant les poids maîtres.",
+                    "Effectuer une rotation des clés cryptographiques toutes les 6 heures.",
+                    "Purger automatiquement les nœuds compromis en cas d'intrusion."
                 ]
             },
-            babenda: {
-                title: "Le Babenda Royal (Mets Ancestral Mossi)",
-                img: "babenda.jpg",
-                ingredients: [
-                    "Grandes poignées de feuilles d'oseille sauvage (kudr) et épinards locaux",
-                    "150 g de pâte d'arachide grillée",
-                    "100 g de riz concassé cru",
-                    "3 cuillères à soupe de soumbala de qualité",
-                    "Crevettes séchées ou fraîches + poisson fumé",
-                    "Piment pilé, eau et sel"
+            architecture: {
+                title: "Dossier H-51 // Topologie Serveur & Clients 1-4",
+                img: "server_arch.webp",
+                specs: [
+                    "Serveur Maître : 192.168.1.1 (Noyau Hominido51)",
+                    "Client 1 (Alpha) : Unité de terrain autonome",
+                    "Client 2 (Beta) : Interface de calcul stratégique",
+                    "Client 3 (Gamma) & Client 4 (Delta) : Répliques en veille active"
                 ],
-                etapes: [
-                    "Hachez grossièrement les feuilles préalablement lavées.",
-                    "Faites cuire les feuilles dans une grande marmite avec un peu d'eau et le soumbala.",
-                    "Ajoutez le riz concassé pour qu'il cuise au cœur des feuilles.",
-                    "Diluez la pâte d'arachide avec un peu de bouillon chaud et incorporez-la dans la marmite.",
-                    "Ajoutez le poisson et les crevettes, mélangez bien et laissez mijoter à feu très doux jusqu'à ce que la pâte nappe bien les feuilles.",
-                    "Servez ce plat traditionnel réconfortant et généreux !"
+                protocole: [
+                    "Les requêtes (Anfrage) remontent vers le serveur central via tunnel chiffré.",
+                    "Les réponses (Antwort) distribuent les correctifs comportementaux IA.",
+                    "Alerte : Toute bascule en HTTP clair expose les identifiants de contrôle."
                 ]
             },
-            benga: {
-                title: "Le Benga aux Haricots Niébé",
-                img: "benga.jpg",
-                ingredients: [
-                    "400 g de haricots niébé burkinabè (haricots à œil noir)",
-                    "3 gros oignons émincés en lamelles",
-                    "Morceaux de viande de bœuf ou mouton mijotée",
-                    "Pâte de piment vert pilée à l'ail",
-                    "Huile végétale",
-                    "Sel, poivre et soumbala"
+            surveillance: {
+                title: "Dossier H-51 // Surveillance & Alerte Intrusion",
+                img: "intrusion_alert.jpg",
+                specs: [
+                    "État du système : INTRUSION DÉTECTÉE SUR LE RÉSEAU INTERNE",
+                    "Poste compromis : Terminal #04 (Capture de paquets détectée)",
+                    "Menace identifiée : Collectif externe ciblant les clés ACRS-36",
+                    "Contre-mesure : Verrouillage de la passerelle Anonymous"
                 ],
-                etapes: [
-                    "Faites tremper les haricots niébé puis faites-les cuire dans de l'eau jusqu'à ce qu'ils soient moelleux mais entiers.",
-                    "Dans une poêle, faites dorer lentement les lamelles d'oignons dans l'huile jusqu'à caramélisation.",
-                    "Ajoutez les morceaux de viande dorée et assaisonnez.",
-                    "Dressez les haricots bien chauds dans une assiette, nappez avec l'huile parfumée et les oignons caramélisés.",
-                    "Accompagnez d'une cuillère de piment vert pilé frais sur le côté."
+                protocole: [
+                    "Surveiller en direct les flux entrants sur les 4 écrans de contrôle.",
+                    "Vérifier l'authenticité des accès via le portail secret Anonymous.",
+                    "Ne jamais divulguer le secret de déchiffrement ACRS-36."
                 ]
             }
         };
 
-        // -------------------------------------------------------------
-        // FONCTION DE RECHERCHE DANS LE DOSSIER DE GAUCHE
-        // -------------------------------------------------------------
+        // Recherche dans l'explorateur de fichiers
         const fileSearchInput = document.getElementById('file-search-input');
         if (fileSearchInput) {
             fileSearchInput.addEventListener('input', (e) => {
@@ -652,17 +598,12 @@
                 const items = document.querySelectorAll('.file-item');
                 items.forEach(item => {
                     const text = item.textContent.toLowerCase();
-                    if (text.includes(query)) {
-                        item.style.display = 'flex';
-                    } else {
-                        item.style.display = 'none';
-                    }
+                    item.style.display = text.includes(query) ? 'flex' : 'none';
                 });
             });
         }
 
-        // Replier / Déplier le dossier
-        function toggleFolder(folderId) {
+        function toggleFolder() {
             const list = document.getElementById('file-list-container');
             const arrow = document.getElementById('folder-arrow');
             if (list.style.display === 'none') {
@@ -674,9 +615,6 @@
             }
         }
 
-        // -------------------------------------------------------------
-        // VISUALISEUR DE FICHIERS (IMAGES, CODE, TEXTE, PDF)
-        // -------------------------------------------------------------
         function openFilePreview(filename, type, description) {
             const modal = document.getElementById('file-modal');
             const titleEl = document.getElementById('modal-filename');
@@ -688,7 +626,6 @@
             titleEl.textContent = filename;
             infoEl.textContent = `${description} (${type.toUpperCase()})`;
 
-            // Configuration des liens de téléchargement
             if (dlLink) {
                 dlLink.href = filename;
                 dlLink.download = filename;
@@ -706,15 +643,15 @@
                     <p style="margin-top:14px; font-size:13px; color:#cbd5e1; text-align:center;">${description}</p>
                     <div style="margin-top:12px;">
                         <a href="${filename}" download="${filename}" class="btn-download-modal">
-                            📥 Télécharger cette image (${filename})
+                            📥 Télécharger l'archive (${filename})
                         </a>
                     </div>
                 `;
             } else if (type === 'text' || type === 'code') {
-                bodyEl.innerHTML = `<div style="color:#94a3b8; font-size:12px; margin-bottom:8px;">Chargement du fichier ${filename}...</div>`;
+                bodyEl.innerHTML = `<div style="color:#94a3b8; font-size:12px; margin-bottom:8px;">Déchiffrement de ${filename}...</div>`;
                 fetch(filename)
                     .then(response => {
-                        if (!response.ok) throw new Error('Impossible de lire le fichier localement');
+                        if (!response.ok) throw new Error('Lecture locale impossible');
                         return response.text();
                     })
                     .then(text => {
@@ -722,42 +659,41 @@
                             <pre class="modal-text-preview">${escapeHTML(text)}</pre>
                             <div style="margin-top:12px; display:flex; justify-content:center;">
                                 <a href="${filename}" download="${filename}" class="btn-download-modal">
-                                    📥 Télécharger le fichier source (${filename})
+                                    📥 Télécharger la source (${filename})
                                 </a>
                             </div>
                         `;
                     })
                     .catch(() => {
-                        // Contenu de démonstration si le fetch direct est bloqué par la politique CORS locale du navigateur
-                        if (filename.includes('secret_chef')) {
-                            bodyEl.innerHTML = `
-                                <pre class="modal-text-preview">=== NOTES DU CHEF ISSOUF (BURKINA FASO) ===\n\n1. Le secret de tout bon Riz Gras ou Babenda réside dans le SOUMBALA.\n2. Ne jamais faire bouillir le piment avec le riz, déposez-le entier au-dessus du riz étuvé.\n3. Pour le Bissap, toujours ajouter les feuilles de menthe au moment de l'infusion hors du feu.</pre>
-                                <div style="margin-top:12px; display:flex; justify-content:center;">
-                                    <a href="${filename}" download="${filename}" class="btn-download-modal">
-                                        📥 Télécharger ${filename}
-                                    </a>
-                                </div>
-                            `;
-                        } else {
-                            bodyEl.innerHTML = `
-                                <pre class="modal-text-preview">/* Fichier source local : ${filename} */\n/* Accessible directement dans le répertoire du projet */</pre>
-                                <div style="margin-top:12px; display:flex; justify-content:center;">
-                                    <a href="${filename}" download="${filename}" class="btn-download-modal">
-                                        📥 Télécharger ${filename}
-                                    </a>
-                                </div>
-                            `;
-                        }
+                        bodyEl.innerHTML = `
+                            <pre class="modal-text-preview">/* Archive serveur Hominido51 : ${filename} */\n/* Accessible directement dans le répertoire du projet */</pre>
+                            <div style="margin-top:12px; display:flex; justify-content:center;">
+                                <a href="${filename}" download="${filename}" class="btn-download-modal">
+                                    📥 Télécharger ${filename}
+                                </a>
+                            </div>
+                        `;
                     });
             } else if (type === 'pdf') {
                 bodyEl.innerHTML = `
-                    <div style="text-align:center; padding:30px;">
-                        <span style="font-size:48px;">📕</span>
-                        <h3 style="margin:12px 0; color:#ffffff;">${filename}</h3>
-                        <p style="color:#94a3b8; font-size:13px; margin-bottom:20px;">Document PDF disponible dans les sources locales.</p>
+                    <div style="text-align:center; padding:24px; width:100%;">
+                        <img src="pdf_icon.jpg" alt="PDF" style="width:72px; height:72px; object-fit:contain; border-radius:10px; margin-bottom:10px;">
+                        <h3 style="margin:8px 0; color:#ffffff;">${filename}</h3>
+                        <p style="color:#94a3b8; font-size:13px; margin-bottom:18px;">${description}</p>
                         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                            <a href="${filename}" download="${filename}" class="btn-download-modal">📥 Télécharger le document PDF</a>
+                            <a href="${filename}" download="${filename}" class="btn-download-modal">📥 Télécharger le PDF</a>
                             <a href="${filename}" target="_blank" class="tab-btn active" style="text-decoration:none; display:inline-flex; align-items:center;">👁️ Ouvrir dans le navigateur</a>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'psd') {
+                bodyEl.innerHTML = `
+                    <div style="text-align:center; padding:24px; width:100%;">
+                        <span style="font-size:48px;">🖌️</span>
+                        <h3 style="margin:10px 0; color:#ffffff;">${filename}</h3>
+                        <p style="color:#94a3b8; font-size:13px; margin-bottom:18px;">${description} (Fichier source Adobe Photoshop)</p>
+                        <div style="display:flex; justify-content:center;">
+                            <a href="${filename}" download="${filename}" class="btn-download-modal">📥 Télécharger ${filename}</a>
                         </div>
                     </div>
                 `;
@@ -770,36 +706,33 @@
             document.getElementById('file-modal').classList.remove('show');
         }
 
-        // -------------------------------------------------------------
-        // VISUALISEUR DES DÉTAILS DE RECETTES
-        // -------------------------------------------------------------
-        function openRecipeDetails(recipeKey) {
-            const data = RECETTES_DATA[recipeKey];
+        function openDossierDetails(dossierKey) {
+            const data = DOSSIERS_DATA[dossierKey];
             if (!data) return;
 
             const modal = document.getElementById('recipe-modal');
             const titleEl = document.getElementById('recipe-modal-title');
             const bodyEl = document.getElementById('recipe-modal-body');
 
-            titleEl.innerHTML = `<span>🍲 ${data.title}</span>`;
+            titleEl.innerHTML = `<span>🔒 ${data.title}</span>`;
 
-            let ingHTML = data.ingredients.map(ing => `<li>${ing}</li>`).join('');
-            let stepHTML = data.etapes.map((step, idx) => `<li><strong>Étape ${idx + 1} :</strong> ${step}</li>`).join('');
+            let specsHTML = data.specs.map(s => `<li>${s}</li>`).join('');
+            let protoHTML = data.protocole.map((step, idx) => `<li><strong>Phase ${idx + 1} :</strong> ${step}</li>`).join('');
 
             bodyEl.innerHTML = `
                 <div style="display:flex; gap:20px; width:100%; flex-wrap:wrap; margin-bottom:15px;">
-                    <img src="${data.img}" style="width:240px; height:180px; object-fit:cover; border-radius:8px; border:1px solid #e07a22;">
+                    <img src="${data.img}" style="width:240px; height:180px; object-fit:cover; border-radius:8px; border:1px solid #00e5ff;">
                     <div style="flex:1; min-width:260px;">
-                        <h3 style="color:#fbc02d; margin-bottom:10px; font-size:16px;">Ingrédients nécessaires :</h3>
+                        <h3 style="color:#00e5ff; margin-bottom:10px; font-size:16px;">Données Télémétriques &amp; Spécifications :</h3>
                         <ul style="padding-left:20px; font-size:13px; color:#e2e8f0;">
-                            ${ingHTML}
+                            ${specsHTML}
                         </ul>
                     </div>
                 </div>
                 <div style="width:100%;">
-                    <h3 style="color:#e07a22; margin:15px 0 10px 0; font-size:16px;">Préparation pas-à-pas :</h3>
+                    <h3 style="color:#ff2a4b; margin:15px 0 10px 0; font-size:16px;">Protocole d'Exécution Confidentiel :</h3>
                     <ol style="padding-left:20px; font-size:13px; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
-                        ${stepHTML}
+                        ${protoHTML}
                     </ol>
                 </div>
             `;
@@ -807,23 +740,21 @@
             modal.classList.add('show');
         }
 
-        function closeRecipeModal() {
+        function closeDossierModal() {
             document.getElementById('recipe-modal').classList.remove('show');
         }
 
-        // Fermer les modales en cliquant en dehors
         window.addEventListener('click', (e) => {
             const fileModal = document.getElementById('file-modal');
             const recipeModal = document.getElementById('recipe-modal');
             if (e.target === fileModal) closeFilePreview();
-            if (e.target === recipeModal) closeRecipeModal();
+            if (e.target === recipeModal) closeDossierModal();
         });
 
-        // Filtrage des recettes par catégories
-        function filterRecipes(category) {
+        function filterDossiers(category, btnEl) {
             const tabs = document.querySelectorAll('.tab-btn');
             tabs.forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
 
             const cards = document.querySelectorAll('.recipe-card');
             cards.forEach(card => {

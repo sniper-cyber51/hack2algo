@@ -1,23 +1,23 @@
 /* ============================================================
-   ALGOFOUND.CSS // SAVEURS DU FASO & EXPLORATEUR DE FICHIERS
-   Thème : Gastronomie Burkinabè & Explorateur de Dossier Source
+   ALGOFOUND.CSS // SERVEUR CONFIDENTIEL - PROJET HOMINIDO51
+   Thème : Serveur Classifié IA & Augmentation Super-Humaine
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
 :root {
-    --bg-main: #0f1216;
-    --bg-card: #181d24;
-    --bg-sidebar: #13171e;
-    --border-color: #27303d;
-    --border-hover: #e07a22;
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --faso-red: #e53935;
-    --faso-green: #2e7d32;
-    --faso-gold: #fbc02d;
-    --faso-accent: #e07a22;
-    --faso-accent-glow: rgba(224, 122, 34, 0.35);
+    --bg-main: #06090f;
+    --bg-card: #0d131f;
+    --bg-sidebar: #090d16;
+    --border-color: #1c283d;
+    --border-hover: #00e5ff;
+    --text-main: #e2e8f0;
+    --text-muted: #7e92b2;
+    --faso-red: #ff2a4b;
+    --faso-green: #00ff88;
+    --faso-gold: #00e5ff;
+    --faso-accent: #00e5ff;
+    --faso-accent-glow: rgba(0, 229, 255, 0.35);
     --font-sans: 'Plus Jakarta Sans', sans-serif;
     --font-title: 'Space Grotesk', sans-serif;
     --font-mono: 'Fira Code', monospace;
@@ -334,7 +334,11 @@ html, body {
     flex-direction: column;
     min-height: 100vh;
     padding: 30px 40px;
-    background: radial-gradient(circle at 80% 20%, rgba(224, 122, 34, 0.05) 0%, transparent 60%);
+    background:
+        radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(255, 42, 75, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 32px;
 }
 
 /* Top Navigation Bar */
@@ -498,7 +502,7 @@ html, body {
 .recipe-card:hover {
     transform: translateY(-5px);
     border-color: var(--faso-accent);
-    box-shadow: 0 8px 30px rgba(224, 122, 34, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 229, 255, 0.2);
 }
 
 .recipe-image-wrap {
@@ -638,7 +642,7 @@ html, body {
 }
 
 .modal-container {
-    background: #141820;
+    background: #0d131f;
     border: 1px solid var(--border-hover);
     border-radius: 12px;
     width: 90%;
@@ -647,7 +651,7 @@ html, body {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 0 50px rgba(224, 122, 34, 0.35);
+    box-shadow: 0 0 50px rgba(0, 229, 255, 0.3);
     animation: modalSlide 0.3s ease-out;
 }
 

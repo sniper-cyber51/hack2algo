@@ -662,12 +662,7 @@
                 return;
             }
 
-            // --------------------------------------------------------
-            // COMMANDE 1 : ARP-SCAN
-            // Constraint:
-            // In HTTPS mode: 192.168.1.1 and 192.168.68.1
-            // In HTTP mode:  192.168.20.1 and 192.168.41.1
-            // --------------------------------------------------------
+            
             if (trimmed.includes('arp-scan')) {
                 printLine("Interface: eth0, type: EN10MB, MAC: 00:0c:29:a4:b2:10, IPv4: " + (NET_CONFIG.currentMode === 'HTTPS' ? "192.168.1.50" : "192.168.20.50"), "dim");
                 printLine("Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)", "dim");

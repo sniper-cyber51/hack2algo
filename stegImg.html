@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegImg</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .steg-image {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            display: none;
+        }
+
+        .denied-box {
+            display: none;
+            text-align: center;
+            color: #111111;
+            padding: 24px;
+        }
+
+        .denied-box a {
+            display: inline-block;
+            margin-top: 14px;
+            color: #000000;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <img id="steg-img" src="miaou.jpg" alt="miaou" class="steg-image">
+
+    <div id="denied-box" class="denied-box">
+        <p>Accès refusé. Veuillez saisir le mot de passe sur la page Anonymous.</p>
+        <a href="anonymous.html">Retour à l'authentification</a>
+    </div>
+
+    <script>
+        (function () {
+            const EXPECTED = '3ffdd3dc91cac121954162ecc9a73ccf6376b8f2249d0a11bc369d63d1d24487';
+            const hashParam = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('k');
+            let stored = null;
+            try {
+                stored = localStorage.getItem('h51_steg_auth');
+            } catch (e) {}
+
+            if (hashParam === EXPECTED || stored === EXPECTED) {
+                document.getElementById('steg-img').style.display = 'block';
+                try {
+                    localStorage.setItem('h51_steg_auth', EXPECTED);
+                } catch (e) {}
+            } else {
+                document.getElementById('denied-box').style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
